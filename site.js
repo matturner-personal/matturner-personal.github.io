@@ -17,14 +17,29 @@
     // a tapped link starts at the top; Back returns to where you were
     scrollTo(0, clicked || first ? 0 : places.get(p.id) || 0);
     if (!first) { ($('h1', p) || $('#content')).focus({ preventScroll: true }); $('#say').textContent = p.dataset.title; }
-    clicked = false; Line.show(p); $$('.gal', p).forEach(arrows); look();
+    clicked = false; Line.show(p); $$('.gal', p).forEach(arrows); look(true);
     Stats.page(p.id === 'home' ? '/' : `/${p.id}`, p.id === 'home' ? 'Home' : p.dataset.title);
   }
   document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    if (a.id === 'totop') { e.preventDefault(); scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); ($('h1', here) || $('#content')).focus({ preventScroll: true }); return; }
     if (a.classList.contains('skip')) { e.preventDefault(); $('#content').focus(); return; }
     clicked = true; if (a.hash === location.hash || (a.hash === '#home' && !location.hash)) { e.preventDefault(); show(); } });
   addEventListener('hashchange', () => show());
-  let t = 0; const look = () => { if (here?.id === 'home') root.classList.toggle('athero', scrollY < ($('.sig').offsetHeight + 60)); };
+  // The links under the signature. As they reach the banner they lose their words, and the icons slide along to its right-hand end. Scrolling back undoes it.
+  const bar = $('#bar'), row = $('.hero .me'), nav = $('.topnav'), more = $('#more'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const spots = (e) => $$('svg', e).map((x) => x.getBoundingClientRect());
+  function look(jump) {
+    if (here?.id !== 'home') return;
+    more.classList.toggle('gone', scrollY > 24);
+    const r = row.getBoundingClientRect(), up = r.top + r.height / 2 > bar.offsetHeight - bar.firstElementChild.offsetHeight / 2;
+    if (up === root.classList.contains('athero')) return;
+    const from = spots(up ? nav : row); root.classList.toggle('athero', up);
+    if (jump === true || calm.matches || root.dataset.still) return;
+    const list = up ? row : nav, to = spots(list);
+    $$('svg', list).forEach((x, i) => x.animate([{ transform: `translate(${from[i].left - to[i].left}px, ${Math.max(-30, Math.min(30, from[i].top - to[i].top))}px)` }, { transform: 'none' }], { duration: 420 + i * 50, easing: 'cubic-bezier(.3, .7, .2, 1)' }));
+  }
+  let t = 0;
+  more.onclick = () => $('.stop').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
   addEventListener('scroll', () => { look(); clearTimeout(t); const p = here; t = setTimeout(() => { if (p === here) places.set(p.id, scrollY); }, 90); }, { passive: true });
 
   // ---------- galleries ----------

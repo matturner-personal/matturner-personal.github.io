@@ -11,6 +11,7 @@ const by = Object.fromEntries(apps.map((a) => [a.id, a]));
 const SIG = 'M8 90C14 70 26 58 34 64C42 72 36 110 32 138C36 100 52 60 72 60C90 60 84 98 80 138C84 100 100 60 120 60C140 60 132 98 129 120C127 140 142 144 154 128C164 114 170 86 184 72C198 58 216 60 226 72C210 56 186 64 176 92C166 122 178 142 196 138C214 134 224 104 228 70C224 98 220 120 226 132C234 147 256 128 266 100C274 76 280 44 282 12C278 48 270 92 270 116C270 138 286 142 302 134C312 129 320 125 330 124';
 const CROSS = 'M250 62L308 58';   // the bar of the t, a second stroke like in real handwriting
 const icons = {
+  down: '<path d="M12 5v13M6.500 12.500 12 18l5.500-5.500"/>', up: '<path d="M12 19V6M6.500 11.500 12 6l5.500 5.500"/>',
   left: '<path d="M14.500 5.500 8 12l6.500 6.500"/>', right: '<path d="M9.500 5.500 16 12l-6.500 6.500"/>', close: '<path d="m6 6 12 12M18 6 6 18"/>',
 };
 const ic = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${icons[n]}</svg>`;
@@ -35,12 +36,16 @@ const home = `
 <section class="page" id="home" data-title="Made by Mat">
   <div class="hero wrap">
     <div class="hero-text">
-      <h1 class="hero-h"><span class="by">made by</span><span class="sr"> Mat. </span><span class="sig" data-sig="${SIG}" data-cross="${CROSS}">${sig('sigsvg')}</span>${via('gut')}<span class="lead">I make small apps for my&nbsp;family.</span></h1>
+      <h1 class="hero-h"><span class="by">made by</span><span class="sr"> Mat. </span><span class="sig" data-sig="${SIG}" data-cross="${CROSS}">${sig('sigsvg')}</span></h1>
+      ${via('gut gut-top')}
+      <p class="me">${me()}</p>
+      <p class="lead">I make small apps for my&nbsp;family.</p>
       <p class="sub">I’m an AI innovation consultant by day. In the evenings I build these, usually because one of us needed something that week.</p>
       ${via('gut')}
     </div>
     <ul class="beads" aria-label="Jump to an app">${apps.map((a, i) => `<li class="b${i}"><a href="#${a.id}" title="${a.name}" class="via bead" style="--cl:${a.c};--cd:${a.cd}">${icon(a)}<span class="sr">${a.name}</span></a></li>`).join('')}</ul>
   </div>
+  <button type="button" class="explore" id="more">Scroll to explore${ic('down')}</button>
   <div class="stops">
   ${main.map((app, i) => { const a = { ...app, ...app.night }; return `<article class="stop ${i % 2 ? 'flip' : ''} ${app.night ? 'night' : ''}" data-seen="Saw ${i + 1}. ${a.name}" style="${vars(a)}"><div class="wrap">
     <div class="txt">${via('gut', a)}<h2><a href="#${a.id}">${icon(a)}<span>${a.name}</span>${ic('right')}</a></h2><p>${a.short}</p><p class="pair"><a class="btn" href="demo/${a.demo}/" data-demo="${a.name}">${a.open || 'Try the demo'}<span class="sr">${a.open ? '' : `: ${a.name}`}</span></a>${code(a)}</p>${via('gut', a)}</div>
@@ -99,7 +104,7 @@ const appPage = (a) => {
 </section>`;
 };
 
-const foot = `<footer class="foot"><div class="wrap"><p>Made by Mat, in London.</p><nav aria-label="Footer"><a href="#home">Home</a>${me()}</nav>
+const foot = `<footer class="foot"><div class="wrap"><p>Made by Mat, in London.</p><nav aria-label="Footer"><a href="#top" id="totop">${ic('up')}<span>Back to top</span></a>${me()}</nav>
 <p class="count">Visits are counted, without cookies or names. <button type="button" id="count">Leave me out</button></p>
 <p class="install" id="ios" hidden>Keep it on your phone: tap Share, then Add to Home Screen.</p><button class="btn quiet" id="install" type="button" hidden>Install this site</button></div></footer>`;
 
