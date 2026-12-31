@@ -7,6 +7,9 @@ const OUT = (process.argv[2] || new URL('..', import.meta.url).pathname).replace
 const GH = 'https://github.com/matturner-personal';
 const LINKEDIN = 'https://www.linkedin.com/in/matejturner/';   // paste the full address of the profile here and the links appear
 
+// The styles and scripts carry a mark made from their contents, so a returning visitor never gets a new page with old styles.
+const ver = (f) => `${f}?v=${createHash('sha256').update(readFileSync(OUT + f)).digest('hex').slice(0, 8)}`;
+
 const by = Object.fromEntries(apps.map((a) => [a.id, a]));
 const SIG = 'M8 90C14 70 26 58 34 64C42 72 36 110 32 138C36 100 52 60 72 60C90 60 84 98 80 138C84 100 100 60 120 60C140 60 132 98 129 120C127 140 142 144 154 128C164 114 170 86 184 72C198 58 216 60 226 72C210 56 186 64 176 92C166 122 178 142 196 138C214 134 224 104 228 70C224 98 220 120 226 132C234 147 256 128 266 100C274 76 280 44 282 12C278 48 270 92 270 116C270 138 286 142 302 134C312 129 320 125 330 124';
 const CROSS = 'M250 62L308 58';   // the bar of the t, a second stroke like in real handwriting
@@ -120,7 +123,7 @@ const html = `<!DOCTYPE html>
 <meta name="apple-mobile-web-app-title" content="Made by Mat"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="${ver('site.css')}">
 <script>document.documentElement.className='js'</script>
 </head>
 <body>
@@ -134,9 +137,9 @@ ${foot}
 <dialog class="zoom" id="zoom" aria-label="Screen, enlarged"><div class="z-strip" tabindex="0"></div><p class="z-cap" aria-live="polite"></p><button type="button" class="z-close" aria-label="Close">${ic('close')}</button><button type="button" class="z-prev" aria-label="Previous screen">${ic('left')}</button><button type="button" class="z-next" aria-label="Next screen">${ic('right')}</button></dialog>
 <dialog class="try" id="try" aria-labelledby="t-name"><div class="t-bar"><strong id="t-name"></strong><a class="t-full" target="_blank" rel="noopener">Full size</a><button type="button" class="t-close">Close</button></div><div class="t-phone"></div></dialog>
 <p class="sr" id="say" aria-live="polite"></p>
-<script src="line.js"></script>
-<script src="stats.js"></script>
-<script src="site.js"></script>
+<script src="${ver('line.js')}"></script>
+<script src="${ver('stats.js')}"></script>
+<script src="${ver('site.js')}"></script>
 </body>
 </html>
 `;
@@ -158,7 +161,7 @@ const list = [], walk = (d) => readdirSync(OUT + d).forEach((f) => { const p = d
 walk('');
 const files = list.filter((f) => !/^(sw\.js|404\.html|README\.md|LICENSE|\.\w+)$/.test(f)).sort();
 const h = createHash('sha256'); files.forEach((f) => h.update(readFileSync(OUT + f)));
-const core = files.filter((f) => !/^img\/.*\d\.webp$/.test(f));
+const core = files.filter((f) => !/^img\/.*\d\.webp$/.test(f)).map((f) => /^[\w-]+\.(css|js)$/.test(f) ? ver(f) : f);
 writeFileSync(OUT + 'sw.js', `// Written by build.mjs. Keeps the portfolio working offline and updates it in the background.
 // Other sites live under the same address (/demo/ and any project page), so this one only touches its own files and caches.
 const NAME = 'made-by-mat-', V = NAME + '${h.digest('hex').slice(0, 10)}', CORE = ${JSON.stringify(['./', ...core])};
