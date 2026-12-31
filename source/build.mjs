@@ -41,9 +41,9 @@ const home = `
     <div class="hero-text">
       <h1 class="hero-h"><span class="by">made by</span><span class="sr"> Mat. </span><span class="sig" data-sig="${SIG}" data-cross="${CROSS}">${sig('sigsvg')}</span></h1>
       ${via('gut gut-top')}
-      <p class="me">${me()}</p>
       <p class="lead">I make small apps for my&nbsp;family.</p>
       <p class="sub">I’m an AI innovation consultant by day. In the evenings I build these, usually because one of us needed something that week.</p>
+      <p class="me">${me()}</p>
       ${via('gut')}
     </div>
     <ul class="beads" aria-label="Jump to an app">${apps.map((a, i) => `<li class="b${i}"><a href="#${a.id}" title="${a.name}" class="via bead" style="--cl:${a.c};--cd:${a.cd}">${icon(a)}<span class="sr">${a.name}</span></a></li>`).join('')}</ul>
@@ -51,7 +51,7 @@ const home = `
   <button type="button" class="explore" id="more">Scroll to explore${ic('down')}</button>
   <div class="stops">
   ${main.map((app, i) => { const a = { ...app, ...app.night }; return `<article data-stop="${a.id}" class="stop ${i % 2 ? 'flip' : ''} ${app.night ? 'night' : ''}" data-seen="Saw ${i + 1}. ${a.name}" style="${vars(a)}"><div class="wrap">
-    <div class="txt">${via('gut', a)}<h2><a href="#${a.id}">${icon(a)}<span>${a.name}</span></a></h2><p>${a.short}</p><p class="pair"><a class="btn" href="demo/${a.demo}/" data-demo="${a.name}">Try it<span class="sr">: ${a.name}</span></a><a class="btn quiet" href="#${a.id}">Read more<span class="sr"> about ${a.name}</span></a>${code(a)}</p>${via('gut', a)}</div>
+    <div class="txt">${via('gut', a)}<h2><a href="#${a.id}">${icon(a)}<span>${a.name}</span></a></h2><p>${a.short}</p><p class="pair"><a class="btn" href="#${a.id}">Read more<span class="sr"> about ${a.name}</span></a><a class="btn quiet" href="demo/${a.demo}/" data-demo="${a.name}">Try it<span class="sr">: ${a.name}</span></a>${code(a)}</p>${via('gut', a)}</div>
     <div class="vis">${art(a)}<a class="phone" href="#${a.id}" tabindex="-1" aria-hidden="true">${screen(a, '(min-width:1000px) 250px, 42vw', { alt: '', lazy: i > 0 })}</a></div>
   </div></article>`; }).join('\n  ')}
   </div>
@@ -108,8 +108,9 @@ const appPage = (a) => {
 </section>`;
 };
 
-const foot = `<footer class="foot"><div class="wrap"><p>Made by Mat, in London.</p><nav aria-label="Footer"><a href="#top" id="totop">${ic('up')}<span>Back to top</span></a>${me()}</nav>
-<details class="count"><summary>Privacy</summary><p>I count visits with Umami, without cookies or names: which pages are opened, roughly where from (country and city) and on what kind of device. Nothing you type is sent. <button type="button" id="count">Leave me out</button></p></details>
+const foot = `<footer class="foot"><div class="wrap"><p>Made by Mat, in London.</p><a href="#top" id="totop">${ic('up')}<span>Back to top</span></a>
+<nav aria-label="Footer">${me()}<button type="button" id="privacy" aria-expanded="false" aria-controls="note">Privacy</button></nav>
+<p class="count" id="note" hidden>I count visits with Umami, without cookies or names: which pages are opened, roughly where from (country and city) and on what kind of device. Nothing you type is sent. <button type="button" id="count">Leave me out</button></p>
 <p class="install" id="ios" hidden>Keep it on your phone: tap Share, then Add to Home Screen.</p><button class="btn quiet" id="install" type="button" hidden>Install this site</button></div></footer>`;
 
 const html = `<!DOCTYPE html>

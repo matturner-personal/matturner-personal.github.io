@@ -29,18 +29,20 @@
     if ('back' in a.dataset) { back = here.id; return; }
     clicked = true; if (a.hash === location.hash || (a.hash === '#home' && !location.hash)) { e.preventDefault(); show(); } });
   addEventListener('hashchange', () => show());
-  // The links under the signature. As they reach the banner they lose their words, and the icons slide along to its right-hand end. Scrolling back undoes it.
+  // The banner fills in once the big signature has gone. The links under the introduction wait for their turn: as they reach the banner
+  // they lose their words, and the icons slide up into its right-hand end. Scrolling back undoes it.
   const bar = $('#bar'), row = $('.hero .me'), nav = $('.topnav'), more = $('#more'), calm = matchMedia('(prefers-reduced-motion: reduce)');
   const spots = (e) => $$('svg', e).map((x) => x.getBoundingClientRect());
   function look(jump) {
-    if (here?.id !== 'home') return;
+    if (here?.id !== 'home') { root.classList.remove('greet'); return; }
+    root.classList.toggle('athero', $('.sig').getBoundingClientRect().bottom > bar.offsetHeight * .7);
     more.classList.toggle('gone', scrollY > 24);
-    const r = row.getBoundingClientRect(), up = r.top + r.height / 2 > bar.offsetHeight - bar.firstElementChild.offsetHeight / 2;
-    if (up === root.classList.contains('athero')) return;
-    const from = spots(up ? nav : row); root.classList.toggle('athero', up);
+    const r = row.getBoundingClientRect(), up = r.top + r.height / 2 > bar.offsetHeight + 12;
+    if (up === root.classList.contains('greet')) return;
+    const from = spots(up ? nav : row); root.classList.toggle('greet', up);
     if (jump === true || calm.matches || root.dataset.still) return;
     const list = up ? row : nav, to = spots(list);
-    $$('svg', list).forEach((x, i) => x.animate([{ transform: `translate(${from[i].left - to[i].left}px, ${Math.max(-30, Math.min(30, from[i].top - to[i].top))}px)` }, { transform: 'none' }], { duration: 420 + i * 50, easing: 'cubic-bezier(.3, .7, .2, 1)' }));
+    $$('svg', list).forEach((x, i) => x.animate([{ transform: `translate(${from[i].left - to[i].left}px, ${Math.max(-64, Math.min(64, from[i].top - to[i].top))}px)` }, { transform: 'none' }], { duration: 420 + i * 50, easing: 'cubic-bezier(.3, .7, .2, 1)' }));
   }
   let t = 0;
   more.onclick = () => $('.stop').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
@@ -96,6 +98,8 @@
     else if (a && /github\.com/.test(a.href)) Stats.did(a.dataset.code ? 'Opened the code' : 'Opened GitHub', a.dataset.code ? { app: a.dataset.code } : undefined);
     if (z) Stats.did('Enlarged a screen', { app: here.dataset.title });
   });
+  const note = $('#note'), privacy = $('#privacy');
+  privacy.onclick = () => { note.hidden = !note.hidden; privacy.setAttribute('aria-expanded', !note.hidden); if (!note.hidden) note.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' }); };
   const count = $('#count'), told = () => { const o = Stats.out(); count.textContent = o ? 'You’re left out. Count me again' : 'Leave me out'; };
   count.onclick = () => { Stats.leave(!Stats.out()); told(); }; told();
 
