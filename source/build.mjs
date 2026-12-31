@@ -42,7 +42,7 @@ const home = `
       <h1 class="hero-h"><span class="by">made by</span><span class="sr"> Mat. </span><span class="sig" data-sig="${SIG}" data-cross="${CROSS}">${sig('sigsvg')}</span></h1>
       ${via('gut gut-top')}
       <p class="lead">I make small apps for my&nbsp;family.</p>
-      <p class="sub">I’m an AI innovation consultant by day. In the evenings I build these, usually because one of us needed something that week.</p>
+      <p class="sub">I’m an AI innovation consultant by day. In the evenings I build these with AI, usually because one of us needed something that week.</p>
       <p class="me">${me()}</p>
       ${via('gut')}
     </div>
@@ -56,16 +56,6 @@ const home = `
   </div></article>`; }).join('\n  ')}
   </div>
   <div class="hello wrap">
-    <div class="hi">${via('gut')}
-      <h2>What they share</h2>
-      <ul class="common">
-        <li><strong>One job each.</strong> The first app tried to do everything, so the rest don’t.</li>
-        <li><strong>Phone first.</strong> They live on the home screen and work with one hand.</li>
-        <li><strong>Their own look.</strong> A twig, a shop and a family tree shouldn’t feel like the same website.</li>
-        <li><strong>Safe to try.</strong> Most began as private apps for my family. In these versions the people are made up, and whatever you type stays on your own device.</li>
-        <li><strong>Built with AI.</strong> The first few with Codex, the later ones with Claude. I decide what each one is for and when it’s good enough.</li>
-      </ul>
-    </div>
     <div class="art knot" data-art="M150 0C150 90 120 120 78 112C46 104 46 66 74 66C104 66 100 116 58 124C30 128 14 132 4 146" data-open="1" aria-hidden="true"><svg viewBox="0 0 160 160"><path class="own" d="M150 0C150 90 120 120 78 112C46 104 46 66 74 66C104 66 100 116 58 124C30 128 14 132 4 146"/></svg><svg class="over" viewBox="0 0 160 160"><circle class="nextdot" cx="4" cy="146" r="8"/></svg></div>
     <p class="nextone" data-seen="Saw the end">The next one starts here.</p>
   </div>
@@ -86,7 +76,7 @@ const appPage = (a) => {
       <h1 tabindex="-1" style="font-weight:${a.weight}">${a.name}</h1>
       <p class="a-line">${a.line}</p>
       <p class="cta">${links}</p>
-    </div>
+${a.facts.some(([k]) => k === 'In the demo') ? '      <p class="safe">Try anything. What you type stays on your device.</p>\n' : ''}    </div>
     ${via('start')}
     <div class="a-phone"><div class="frame">${via('behind')}${via('under')}${screen(a, '(min-width:1000px) 280px, 240px', { lazy: true })}</div></div>
   </div></header>
