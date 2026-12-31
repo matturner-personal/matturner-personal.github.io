@@ -77,6 +77,7 @@ export const apps = [
     edge: ['#7FE0A0', '#FFFFFF'],
     art: ART['small-steps'],
     facts: [['Made for', 'Two parents and one toddler'], ['Built with', 'JavaScript, and Firebase for our copy'], ['Works', 'In English and Czech'], ['In the demo', 'Leo, Nina and Milo, partway through the year']],
+    stickers: { edge: 'bear', why: 'hedgehog', hard: 'parrot' },   // the app's own animals, three at most
     why: 'A year with a toddler goes fast. We wanted a plan based on good evidence, small enough to follow after a bad night.',
     what: 'One step a week, 180 games for things you already own, songs, books and outings. Both parents tick things off and see each other’s notes.',
     built: [

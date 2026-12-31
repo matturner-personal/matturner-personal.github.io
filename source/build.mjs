@@ -63,7 +63,8 @@ const home = `
 
 // ---------- one page per app ----------
 const seq = main;
-const step = (n, h, body, a) => `<section class="step">${via('num', a)}<span class="n" aria-hidden="true">${n}</span><h2>${h}</h2>${body}</section>`;
+const sticker = (a, at) => a.stickers?.[at] ? `<img class="stk stk-${at}" src="img/sticker-${a.stickers[at]}.svg" width="134" height="150" alt="" decoding="async">` : '';
+const step = (n, h, body, a, at) => `<section class="step">${via('num', a)}<span class="n" aria-hidden="true">${n}</span><h2>${h}${sticker(a, at)}</h2>${body}</section>`;
 const appPage = (a) => {
   const next = seq[(seq.indexOf(a) + 1) % seq.length];
   const links = `<a class="btn" href="demo/${a.demo}/" data-demo="${a.name}">${a.open || 'Try the demo'}</a><a class="btn quiet" data-code="${a.name}" href="${GH}/${a.repo}" target="_blank" rel="noopener">${mark}See the code</a>`;
@@ -78,18 +79,18 @@ const appPage = (a) => {
       <p class="cta">${links}</p>
 ${a.facts.some(([k]) => k === 'In the demo') ? '      <p class="safe">Try anything. What you type stays on your device.</p>\n' : ''}    </div>
     ${via('start')}
-    <div class="a-phone"><div class="frame">${via('behind')}${via('under')}${screen(a, '(min-width:1000px) 280px, 240px', { lazy: true })}</div></div>
+    <div class="a-phone"><div class="frame">${via('behind')}${via('under')}${screen(a, '(min-width:1000px) 280px, 240px', { lazy: true })}</div></div>${sticker(a, 'edge')}
   </div></header>
   <div class="wrap abody">
     ${via('g-in', a)}
     <dl class="facts">${a.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
     <div class="steps">
-      ${step(1, 'Why I made it', `<p>${a.why}</p>`, a)}
+      ${step(1, 'Why I made it', `<p>${a.why}</p>`, a, 'why')}
       ${step(2, 'What it does', `<p>${a.what}</p>
         <div class="gal" role="group" aria-label="Screens from ${a.name}"><div class="strip" tabindex="0" role="region" aria-label="Screens, scroll sideways">${a.shots.map(([alt, cap], i) => `<figure><button type="button" data-zoom="${i}" aria-label="Enlarge: ${alt}">${shot(a, i + 1, '(min-width:700px) 230px, 60vw', { alt: '' })}</button><figcaption>${cap}</figcaption></figure>`).join('')}</div>
         <div class="gbtn"><button type="button" data-dir="-1" aria-label="Previous screen">${ic('left')}</button><button type="button" data-dir="1" aria-label="Next screen">${ic('right')}</button></div></div>`, a)}
       ${step(3, 'How it’s built', `<ul class="built">${a.built.map(([b, t]) => `<li><strong>${b}</strong> ${t}</li>`).join('')}</ul>`, a)}
-      ${step(4, 'The hard bit', `<p>${a.hard}</p>`, a)}
+      ${step(4, 'The hard bit', `<p>${a.hard}</p>`, a, 'hard')}
       ${step(5, 'What I learnt', `<p>${a.learnt}</p>`, a)}
       ${via('g-out', a)}
     </div>
@@ -135,7 +136,8 @@ ${foot}
 </body>
 </html>
 `;
-writeFileSync(OUT + 'index.html', html);
+// Pictures carry a version too, so a changed icon never shows the old one.
+writeFileSync(OUT + 'index.html', html.replace(/img\/[\w-]+\.(webp|svg)/g, (f) => ver(f)));
 writeFileSync(OUT + '404.html', `<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nothing here · Made by Mat</title>
 <style>:root{color-scheme:light dark}body{margin:0;min-height:100vh;display:grid;place-content:center;gap:8px;padding:28px;font:400 1.0625rem/1.5 system-ui,sans-serif;text-align:center}h1{margin:0;font-weight:500}a{color:inherit;display:inline-block;padding:12px}</style></head>
@@ -170,7 +172,7 @@ const list = [], walk = (d) => readdirSync(OUT + d).forEach((f) => { const p = d
 walk('');
 const files = list.filter((f) => !/^(sw\.js|404\.html|README\.md|LICENSE|\.\w+)$/.test(f)).sort();
 const h = createHash('sha256'); files.forEach((f) => h.update(readFileSync(OUT + f)));
-const core = files.filter((f) => !/^img\/.*\d\.webp$/.test(f)).map((f) => /^[\w-]+\.(css|js)$/.test(f) ? ver(f) : f);
+const core = files.filter((f) => !/^img\/.*\d\.webp$/.test(f)).map((f) => /^([\w-]+\.(css|js)|img\/.+)$/.test(f) ? ver(f) : f);
 writeFileSync(OUT + 'sw.js', `// Written by build.mjs. Keeps the portfolio working offline and updates it in the background.
 // Other sites live under the same address (/demo/ and any project page), so this one only touches its own files and caches.
 const NAME = 'made-by-mat-', V = NAME + '${h.digest('hex').slice(0, 10)}', CORE = ${JSON.stringify(['./', ...core])};

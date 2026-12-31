@@ -63,7 +63,7 @@
   const to = (i, soft = true) => zs.scrollTo({ left: i * zs.clientWidth, behavior: soft && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
   function open(g, i) {
     from = $$('[data-zoom]', g)[i]; caps = $$('figcaption', g).map((c) => c.textContent);
-    zs.replaceChildren(...$$('figure img', g).map((m, k) => { const d = document.createElement('div'), n = new Image(390, 844); n.src = m.getAttribute('src').replace('-s.webp', '.webp'); n.alt = $$('[data-zoom]', g)[k].getAttribute('aria-label').replace('Enlarge: ', ''); d.append(n); return d; }));
+    zs.replaceChildren(...$$('figure img', g).map((m, k) => { const d = document.createElement('div'), n = new Image(390, 844); n.src = m.srcset.split(', ').pop().split(' ')[0]; n.alt = $$('[data-zoom]', g)[k].getAttribute('aria-label').replace('Enlarge: ', ''); d.append(n); return d; }));
     zoom.showModal(); to(i, false); mark();
   }
   zs.addEventListener('scroll', mark, { passive: true });
