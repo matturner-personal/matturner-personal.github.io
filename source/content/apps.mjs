@@ -17,7 +17,7 @@ export const apps = [
     edge: ['#F5F5F7', '#F8F8F9'],
     art: ART['quick-shop'],
     facts: [['Made for', 'The weekly shop'], ['Built with', 'JavaScript and IndexedDB'], ['Works', 'Offline, from the home screen'], ['In the demo', 'Three made-up shops and their prices']],
-    extras: { side: ['pizza.webp', 480, 480, 168], why: ['yoghurt.webp', 180, 180, 66], hard: ['ticks.svg', 158, 48, 112] },
+    extras: { side: ['trolley.svg', 350, 316, 172], why: ['pot.svg', 120, 130, 54], what: ['tabs.svg', 196, 56, 122], hard: ['ticks.svg', 158, 48, 112], learnt: ['nosignal.svg', 104, 130, 46] },
     why: 'I wanted to get round the supermarket once, without going back three aisles for the yoghurt. So the list had to know the shop, not just the recipes.',
     what: 'Type in the week’s meals and how many are eating. Quick Shop merges the ingredients, rounds them up to packs you can buy, and sorts them into walking order.',
     built: [

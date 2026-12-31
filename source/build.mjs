@@ -88,7 +88,7 @@ ${a.facts.some(([k]) => k === 'In the demo') ? '      <p class="safe">Try anythi
       ${step(1, 'Why I made it', `<p>${a.why}</p>`, a, 'why')}
       ${step(2, 'What it does', `<p>${a.what}</p>
         <div class="gal" role="group" aria-label="Screens from ${a.name}"><div class="strip" tabindex="0" role="region" aria-label="Screens, scroll sideways">${a.shots.map(([alt, cap], i) => `<figure><button type="button" data-zoom="${i}" aria-label="Enlarge: ${alt}">${shot(a, i + 1, '(min-width:700px) 230px, 60vw', { alt: '' })}</button><figcaption>${cap}</figcaption></figure>`).join('')}</div>
-        <div class="gbtn"><button type="button" data-dir="-1" aria-label="Previous screen">${ic('left')}</button><button type="button" data-dir="1" aria-label="Next screen">${ic('right')}</button></div></div>`, a)}
+        <div class="gbtn"><button type="button" data-dir="-1" aria-label="Previous screen">${ic('left')}</button><button type="button" data-dir="1" aria-label="Next screen">${ic('right')}</button></div></div>`, a, 'what')}
       ${step(3, 'How it’s built', `<ul class="built">${a.built.map(([b, t]) => `<li><strong>${b}</strong> ${t}</li>`).join('')}</ul>`, a)}
       ${step(4, 'The hard bit', `<p>${a.hard}</p>`, a, 'hard')}
       ${step(5, 'What I learnt', `<p>${a.learnt}</p>`, a, 'learnt')}
