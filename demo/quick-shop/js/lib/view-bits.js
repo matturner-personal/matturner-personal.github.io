@@ -120,7 +120,7 @@ export function photoHtml({ src = '', name = '', ratio = '1x1', width = 160, siz
 /** The small square photo in a row. */
 export const thumbHtml = (url, { size = 48, cls = '', name = '' } = {}) => photoHtml({ src: url, name, ratio: '1x1', width: size * 3, size, cls: `thumb ${cls}` });
 
-/** "Picture: Kitchen Shelf" with a link to the page the photo belongs to. */
+/** "Picture: Max Griss on Unsplash" with a link to the page the photo belongs to. */
 export function photoCredit(p) {
   if (!p?.source) return '';
   const href = safeUrl(p.page);

@@ -1,6 +1,6 @@
 /**
  * Kitchen Shelf: the made-up recipe site this demo reads from. The recipes are real enough to cook, and ours.
- * Each has its own page in recipes/ and its own picture in img/, both built by tools/build.mjs.
+ * Each has its own page in recipes/ (written by tools/pages.mjs) and a photo in img/, free to use from Unsplash.
  */
 const R = (slug, title, minutes, servings, rating, diets, ingredients, steps) => ({ slug, title, minutes, servings, rating, diets, ingredients, steps });
 
@@ -39,13 +39,34 @@ export const KITCHEN = [
     ['Whisk flour, eggs and milk and leave for 10 minutes.', 'Fry thinly in a little butter, a minute each side.', 'Fill with fruit and honey. The first one is always the cook’s.']),
 ];
 
+/** Who took each photo, its page on Unsplash, and what it shows. */
+export const PHOTOS = {
+  'chicken-fajitas': ['Hybrid Storytellers', 'R8XWXFgz9fQ', 'Fried chicken, peppers and onions with soured cream'],
+  'tomato-lentil-soup': ['Max Griss', 'xVgE_mCA8fk', 'A bowl of smooth orange soup with coriander'],
+  'salmon-green-rice': ['Camara Negra', 'RZV1-tNbHy4', 'Fried salmon with broccoli and rice on a black plate'],
+  'spaghetti-bolognese': ['Homescreenify', 'sA3wymYqyaI', 'Spaghetti bolognese with parmesan and basil'],
+  'chickpea-coconut-curry': ['Tricia Timney', 'EDZSZ7U-r_U', 'Golden curry with chickpeas and a mound of rice'],
+  'overnight-oats': ['Serghey Savchuk', 's034wmcArss', 'A glass jar topped with blueberries'],
+  'mushroom-risotto': ['Zoshua Colah', 'noaP9Z9Ta2Y', 'Mushroom risotto with crisp garlic and rocket'],
+  'fish-pie': ['The Fry Family Food Co.', 'LHr6EN-B8NQ', 'A pie with a browned mash top'],
+  'halloumi-traybake': ['Sheri Silver', 'm3dnHi0ueh0', 'Slices of golden halloumi over greens'],
+  'homemade-pizza': ['Louis Hansel', 'cC0_UO1Obg4', 'Pizza with tomato, mozzarella and basil'],
+  'sausage-bean-stew': ['David de Andrés Martín', '9iJPST6E1-M', 'White beans and sausage in a rich sauce'],
+  'stir-fry-noodles': ['Alexandra Dobrin', '0HHs0Etbq24', 'Noodles with prawns and red pepper'],
+  'roast-chicken': ['Karyna Panchenko', 'FKPEUj2jZCQ', 'A whole roast chicken with potatoes'],
+  'veggie-chilli': ['Stephanie Monfette', 'SlqbDPH6Bic', 'Bean chilli with soured cream and spring onions'],
+  'pesto-gnocchi': ['Andreas Conrad', 'fXslNPO3FTQ', 'Gnocchi with green vegetables and pea shoots'],
+  pancakes: ['Estúdio Bloom', 'N9PBvp2xAlk', 'A stack of pancakes with banana and blueberries'],
+};
+export const creditOf = (slug) => ({ source: `${PHOTOS[slug][0]} on Unsplash`, page: `https://unsplash.com/photos/${PHOTOS[slug][1]}` });
+
 const here = (path) => new URL(`../../${path}`, import.meta.url).href;
 export const pageOf = (slug) => here(`recipes/${slug}.html`);
 export const imageOf = (slug) => here(`img/${slug}.webp`);
 
 /** A recipe in the shape the app's own server would send. */
 export const asResult = (r) => ({
-  url: pageOf(r.slug), title: r.title, image: imageOf(r.slug), imageSource: 'Kitchen Shelf', imagePage: pageOf(r.slug), site: 'Kitchen Shelf', source: 'Kitchen Shelf', provider: 'kitchen',
+  url: pageOf(r.slug), title: r.title, image: imageOf(r.slug), imageSource: creditOf(r.slug).source, imagePage: creditOf(r.slug).page, site: 'Kitchen Shelf', source: 'Kitchen Shelf', provider: 'kitchen',
   minutes: r.minutes, servings: r.servings, yieldText: `Serves ${r.servings}`, ingredients: r.ingredients, steps: r.steps, diets: r.diets, rating: { value: r.rating[0], count: r.rating[1] },
   checkedAt: new Date().toISOString(),
 });

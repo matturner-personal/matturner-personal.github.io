@@ -14,8 +14,6 @@
     document.title = p.id === 'home' ? 'Made by Mat' : `${p.dataset.title} · Made by Mat`;
     const bar = $('#bar'); bar.style.setProperty('--bar', p.dataset.bar || ''); bar.style.setProperty('--barink', p.dataset.ink || '');
     for (const m of $$('meta[name=theme-color]')) { m.dataset.own ??= m.content; m.content = p.dataset.bar || m.dataset.own; }
-    const tab = p.classList.contains('ap') ? 'apps' : p.id;
-    for (const a of $$('[data-nav]')) a.dataset.nav === tab ? a.setAttribute('aria-current', p.classList.contains('ap') ? 'true' : 'page') : a.removeAttribute('aria-current');
     // a tapped link starts at the top; Back returns to where you were
     scrollTo(0, clicked || first ? 0 : places.get(p.id) || 0);
     if (!first) { ($('h1', p) || $('#content')).focus({ preventScroll: true }); $('#say').textContent = p.dataset.title; }

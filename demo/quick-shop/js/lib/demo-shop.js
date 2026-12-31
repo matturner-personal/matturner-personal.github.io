@@ -4,7 +4,7 @@
  */
 import { CATALOGUE } from './recipe-book.js';
 import { RETAILERS, retailerOf } from './retailers.js';
-import { KITCHEN, asResult, imageOf, pageOf } from './kitchen.js';
+import { KITCHEN, asResult, creditOf, imageOf, pageOf } from './kitchen.js';
 
 const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h ^ (h >>> 13)) >>> 0; };
 const words = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter((w) => w.length > 2).map((w) => w.replace(/(es|s)$/, ''));
@@ -74,7 +74,7 @@ export async function answer(url, opts) {
     case '/api/pool': return { body: { version: 'demo-1', updatedAt: at, size: KITCHEN.length, recipes: KITCHEN.map(asResult), refreshing: false, sources: [{ id: 'kitchen', name: 'Kitchen Shelf', count: KITCHEN.length, ok: true }] } };
     case '/api/recipe/search': { const hits = similar(q.get('q')); return hits.length ? { wait: 500, body: { ok: true, results: hits.map(asResult) } } : { wait: 300, body: { ok: false, error: 'Not on Kitchen Shelf' } }; }
     case '/api/recipe': { const r = KITCHEN.find((x) => pageOf(x.slug) === q.get('url')); return { wait: 400, body: r ? { ok: true, ...asResult(r) } : { ok: false, error: 'This demo can only read recipes from Kitchen Shelf.' } }; }
-    case '/api/recipe-images': return { body: { results: (sent.items || []).map(({ name }) => { const slug = picture(name); return { name, image: slug ? imageOf(slug) : null, source: slug ? 'Kitchen Shelf' : null, page: slug ? pageOf(slug) : null, kind: slug ? 'lookup' : 'none', at }; }) } };
+    case '/api/recipe-images': return { body: { results: (sent.items || []).map(({ name }) => { const slug = picture(name); return { name, image: slug ? imageOf(slug) : null, source: slug ? creditOf(slug).source : null, page: slug ? creditOf(slug).page : null, kind: slug ? 'lookup' : 'none', at }; }) } };
     case '/api/stores': return { body: { manual: false, stores: RETAILERS.map((r) => ({ id: r.id, name: r.name, status: 'supported', capabilities: { hasPrices: true, hasPromotions: true, hasLoyaltyPrices: Boolean(r.loyalty) } })) } };
     default: return { body: { ok: true } };
   }

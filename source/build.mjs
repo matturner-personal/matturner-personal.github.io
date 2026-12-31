@@ -11,8 +11,6 @@ const by = Object.fromEntries(apps.map((a) => [a.id, a]));
 const SIG = 'M8 90C14 70 26 58 34 64C42 72 36 110 32 138C36 100 52 60 72 60C90 60 84 98 80 138C84 100 100 60 120 60C140 60 132 98 129 120C127 140 142 144 154 128C164 114 170 86 184 72C198 58 216 60 226 72C210 56 186 64 176 92C166 122 178 142 196 138C214 134 224 104 228 70C224 98 220 120 226 132C234 147 256 128 266 100C274 76 280 44 282 12C278 48 270 92 270 116C270 138 286 142 302 134C312 129 320 125 330 124';
 const CROSS = 'M250 62L308 58';   // the bar of the t, a second stroke like in real handwriting
 const icons = {
-  home: '<path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.500v-5h-5v5H5a1 1 0 0 1-1-1z"/>',
-  apps: '<rect x="4" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.800"/>',
   left: '<path d="M14.500 5.500 8 12l6.500 6.500"/>', right: '<path d="M9.500 5.500 16 12l-6.500 6.500"/>', close: '<path d="m6 6 12 12M18 6 6 18"/>',
 };
 const ic = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${icons[n]}</svg>`;
@@ -22,7 +20,7 @@ const vars = (a) => `--cl:${a.c};--cd:${a.cd};--tl:${a.tl};--td:${a.td};--hb:${a
 const OCTICON = 'M12 1C5.923 1 1 5.923 1 12c0 4.867 3.149 8.979 7.521 10.436.55.096.756-.233.756-.522 0-.262-.013-1.128-.013-2.049-2.764.509-3.479-.674-3.699-1.292-.124-.317-.66-1.293-1.127-1.554-.385-.207-.936-.715-.014-.729.866-.014 1.485.797 1.691 1.128.99 1.663 2.571 1.196 3.204.907.096-.715.385-1.196.701-1.471-2.448-.275-5.005-1.224-5.005-5.432 0-1.196.426-2.186 1.128-2.956-.111-.275-.496-1.402.11-2.915 0 0 .921-.288 3.024 1.128a10.2 10.2 0 0 1 2.75-.371c.936 0 1.871.123 2.75.371 2.104-1.43 3.025-1.128 3.025-1.128.605 1.513.221 2.64.111 2.915.701.77 1.127 1.747 1.127 2.956 0 4.222-2.571 5.157-5.019 5.432.399.344.743 1.004.743 2.035 0 1.471-.014 2.654-.014 3.025 0 .289.206.632.756.522C19.851 20.979 23 16.854 23 12c0-6.077-4.922-11-11-11';
 const mark = '<svg class="ghi" aria-hidden="true"><use href="#gh-mark"/></svg>';
 const LI = 'M4.98 3.5a2.5 2.5 0 1 1-5 0 2.500 2.500 0 0 1 5 0zM.22 8h4.560v14.500H.22zM7.600 8h4.370v1.980h.06c.61-1.150 2.100-2.370 4.320-2.370 4.620 0 5.470 3.040 5.470 7v7.890h-4.560v-7c0-1.670-.03-3.810-2.320-3.810-2.330 0-2.690 1.810-2.690 3.690v7.120H7.600z';
-const me = () => [[GH, 'GitHub', mark], ...(LINKEDIN ? [[LINKEDIN, 'LinkedIn', `<svg class="ghi li" viewBox="-1 0 24 24" aria-hidden="true"><path d="${LI}"/></svg>`]] : [])].map(([u, t, i]) => `<a href="${u}" target="_blank" rel="noopener">${i}${t}</a>`).join('');
+const me = () => [[GH, 'GitHub', mark], ...(LINKEDIN ? [[LINKEDIN, 'LinkedIn', `<svg class="ghi li" viewBox="-1 0 24 24" aria-hidden="true"><path d="${LI}"/></svg>`]] : [])].map(([u, t, i]) => `<a href="${u}" target="_blank" rel="noopener">${i}<span>${t}</span></a>`).join('');
 const code = (a) => `<a class="gh" href="${GH}/${a.repo}" target="_blank" rel="noopener" title="${a.name} on GitHub">${mark}<span class="sr">${a.name} on GitHub</span></a>`;
 const icon = (a, cls = '') => `<img class="icon ${cls}" src="img/icon-${a.id}.webp" width="96" height="96" alt="" decoding="async">`;
 const shot = (a, i, sizes, { lazy = true, alt } = {}) =>
@@ -39,14 +37,13 @@ const home = `
     <div class="hero-text">
       <h1 class="hero-h"><span class="by">made by</span><span class="sr"> Mat. </span><span class="sig" data-sig="${SIG}" data-cross="${CROSS}">${sig('sigsvg')}</span>${via('gut')}<span class="lead">I make small apps for my&nbsp;family.</span></h1>
       <p class="sub">I’m an AI innovation consultant by day. In the evenings I build these, usually because one of us needed something that week.</p>
-      <div class="cta"><a class="btn" href="#apps">See all nine apps</a><p class="me">${me()}</p></div>
       ${via('gut')}
     </div>
     <ul class="beads" aria-label="Jump to an app">${apps.map((a, i) => `<li class="b${i}"><a href="#${a.id}" title="${a.name}" class="via bead" style="--cl:${a.c};--cd:${a.cd}">${icon(a)}<span class="sr">${a.name}</span></a></li>`).join('')}</ul>
   </div>
   <div class="stops">
   ${main.map((app, i) => { const a = { ...app, ...app.night }; return `<article class="stop ${i % 2 ? 'flip' : ''} ${app.night ? 'night' : ''}" style="${vars(a)}"><div class="wrap">
-    <div class="txt">${via('gut', a)}<h2>${a.name}</h2><p>${a.short}</p><p class="pair"><a class="go" href="#${a.id}">${a.link}<span class="sr">: ${a.name}</span></a>${code(a)}</p>${via('gut', a)}</div>
+    <div class="txt">${via('gut', a)}<h2><a href="#${a.id}">${icon(a)}<span>${a.name}</span>${ic('right')}</a></h2><p>${a.short}</p><p class="pair"><a class="btn" href="demo/${a.demo}/" data-demo="${a.name}">${a.open || 'Try the demo'}<span class="sr">${a.open ? '' : `: ${a.name}`}</span></a>${code(a)}</p>${via('gut', a)}</div>
     <div class="vis">${art(a)}<a class="phone" href="#${a.id}" tabindex="-1" aria-hidden="true">${screen(a, '(min-width:1000px) 250px, 42vw', { alt: '', lazy: i > 0 })}</a></div>
   </div></article>`; }).join('\n  ')}
   </div>
@@ -57,6 +54,7 @@ const home = `
         <li><strong>One job each.</strong> The first app tried to do everything, so the rest don’t.</li>
         <li><strong>Phone first.</strong> They live on the home screen and work with one hand.</li>
         <li><strong>Their own look.</strong> A twig, a shop and a family tree shouldn’t feel like the same website.</li>
+        <li><strong>Safe to try.</strong> Most began as private apps for my family. In these versions the people are made up, and whatever you type stays on your own device.</li>
         <li><strong>Built with AI.</strong> The first few with Codex, the later ones with Claude. I decide what each one is for and when it’s good enough.</li>
       </ul>
     </div>
@@ -64,18 +62,6 @@ const home = `
     <p class="nextone">The next one starts here.</p>
   </div>
 </section>`;
-
-// ---------- all apps ----------
-const row = (a) => `<li style="${vars(a)}"><a href="#${a.id}"><span class="via bead" style="--cl:${a.c};--cd:${a.cd}">${icon(a)}</span><span class="r-main"><strong>${a.name}</strong><span>${a.line}</span></span><span class="r-date">${a.month}</span></a>${code(a)}</li>`;
-const all = `
-<section class="page" id="apps" data-title="All apps">
-  <div class="wrap narrow top">
-    <h1 tabindex="-1">All nine apps</h1>
-    <p class="intro">Newest at the top. Most began as private apps for my family. These are the versions anyone can open, filled with people I made up. Whatever you type stays on your own device.</p>
-    <ol class="rows" reversed>${[...apps].sort((x, y) => order(y) - order(x)).map(row).join('')}</ol>
-  </div>
-</section>`;
-function order(a) { return ['house-hub', 'twig', 'baby-today', 'quick-shop', 'paris-plan', 'family-tree', 'heirloom', 'small-steps', 'home-plan'].indexOf(a.id); }
 
 // ---------- one page per app ----------
 const seq = main;
@@ -113,9 +99,8 @@ const appPage = (a) => {
 </section>`;
 };
 
-const foot = `<footer class="foot"><div class="wrap"><p>Made by Mat, in London.</p><nav aria-label="Footer"><a href="#home">Home</a><a href="#apps">Apps</a>${me()}</nav>
+const foot = `<footer class="foot"><div class="wrap"><p>Made by Mat, in London.</p><nav aria-label="Footer"><a href="#home">Home</a>${me()}</nav>
 <p class="install" id="ios" hidden>Keep it on your phone: tap Share, then Add to Home Screen.</p><button class="btn quiet" id="install" type="button" hidden>Install this site</button></div></footer>`;
-const nav = [['home', 'Home'], ['apps', 'Apps']];
 
 const html = `<!DOCTYPE html>
 <html lang="en-GB">
@@ -123,7 +108,7 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Made by Mat</title>
-<meta name="claude:search" content="Made by Mat, a portfolio site of nine small family web apps. One coloured line runs down the home page and turns into a drawing for each app; each app has a page on why it was made, how it is built and what was learnt. The home page says who Mat is, and there is a list of all the apps.">
+<meta name="claude:search" content="Made by Mat, a portfolio site of nine small family web apps. One coloured line runs down the home page and turns into a drawing for each app; each app has a page on why it was made, how it is built and what was learnt. The home page says who Mat is and links every app to its demo and its code.">
 <meta name="description" content="Nine small apps, made at home. Follow the line.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-title" content="Made by Mat"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -136,11 +121,10 @@ const html = `<!DOCTYPE html>
 <a class="skip" href="#content">Skip to the content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gh-mark" viewBox="0 0 24 24"><path d="${OCTICON}"/></symbol></svg>
 <header class="bar" id="bar"><div class="wrap"><a class="brand" href="#home" aria-label="Made by Mat, home"><span class="b-by">made by</span>${sig('brandsvg')}</a>
-<nav class="topnav" aria-label="Main">${nav.slice(1).map(([h, t]) => `<a href="#${h}" data-nav="${h}">${t}</a>`).join('')}${me()}</nav></div></header>
-<main id="content" tabindex="-1">${home}${all}${apps.map(appPage).join('')}
+<nav class="topnav" aria-label="Mat elsewhere">${me()}</nav></div></header>
+<main id="content" tabindex="-1">${home}${apps.map(appPage).join('')}
 </main>
 ${foot}
-<nav class="tabs" aria-label="Main">${nav.map(([h, t]) => `<a href="#${h}" data-nav="${h}">${ic(h)}<span>${t}</span></a>`).join('')}</nav>
 <dialog class="zoom" id="zoom" aria-label="Screen, enlarged"><div class="z-strip" tabindex="0"></div><p class="z-cap" aria-live="polite"></p><button type="button" class="z-close" aria-label="Close">${ic('close')}</button><button type="button" class="z-prev" aria-label="Previous screen">${ic('left')}</button><button type="button" class="z-next" aria-label="Next screen">${ic('right')}</button></dialog>
 <dialog class="try" id="try" aria-labelledby="t-name"><div class="t-bar"><strong id="t-name"></strong><a class="t-full" target="_blank" rel="noopener">Full size</a><button type="button" class="t-close">Close</button></div><div class="t-phone"></div></dialog>
 <p class="sr" id="say" aria-live="polite"></p>
