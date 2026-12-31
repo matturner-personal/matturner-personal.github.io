@@ -189,11 +189,3 @@ export const apps = [
     shots: [['The day, summed up', 'Today'], ['The inbox, waiting to be sorted', 'The inbox'], ['The shopping list', 'Shopping']],
   },
 ];
-
-// Months for the story page. Dates are the first day of each project's code.
-export const story = [
-  ['June', ['house-hub'], 'The first one tried to hold the whole house: tasks, dates, shopping and notes in one shared inbox.'],
-  ['July', ['twig', 'baby-today'], 'Two quiet ones. A field guide to twigs, and a page that knows exactly how old our son is.'],
-  ['November', ['quick-shop', 'paris-plan'], 'Two useful ones. A list that follows the aisles, and a plan for a trip four days later.'],
-  ['December', ['family-tree', 'heirloom', 'small-steps', 'home-plan'], 'Two family trees over Christmas, then a plan for the year and one for the week.'],
-];

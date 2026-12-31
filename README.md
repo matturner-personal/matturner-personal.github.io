@@ -2,7 +2,7 @@
 
 A portfolio of nine small apps. One line starts as a signature, runs down the page and draws something for each app.
 
-**[Open the site](https://matturner-personal.github.io)** · [Read the story](https://matturner-personal.github.io/#story)
+**[Open the site](https://matturner-personal.github.io)**
 
 ## The apps
 
@@ -38,7 +38,7 @@ Plain HTML, CSS and JavaScript, with the line drawn as SVG. No libraries.
 |---|---|
 | `source/content/apps.mjs` | Everything the site says about each app |
 | `source/content/art.mjs` | The drawings the line makes |
-| `source/build.mjs` | The home and story pages. Joins everything into `index.html` and writes the offline list |
+| `source/build.mjs` | The home page and the page layout. Joins everything into `index.html` and writes the offline list |
 | `line.js` | Works out the line's path and draws it as you scroll |
 | `site.css`, `site.js` | The look, and everything you can tap |
 | `demo/` | A built copy of each app, so they all open from one address |
