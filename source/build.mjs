@@ -1,5 +1,5 @@
 // Turns content/apps.mjs into the site's index.html and offline list. No packages needed: node build.mjs [folder of the site]
-import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { apps } from './content/apps.mjs';
 
@@ -21,7 +21,7 @@ const OCTICON = 'M12 1C5.923 1 1 5.923 1 12c0 4.867 3.149 8.979 7.521 10.436.55.
 const mark = '<svg class="ghi" aria-hidden="true"><use href="#gh-mark"/></svg>';
 const LI = 'M4.98 3.5a2.5 2.5 0 1 1-5 0 2.500 2.500 0 0 1 5 0zM.22 8h4.560v14.500H.22zM7.600 8h4.370v1.980h.06c.61-1.150 2.100-2.370 4.320-2.370 4.620 0 5.470 3.040 5.470 7v7.890h-4.560v-7c0-1.670-.03-3.810-2.320-3.810-2.330 0-2.690 1.810-2.690 3.690v7.120H7.600z';
 const me = () => [[GH, 'GitHub', mark], ...(LINKEDIN ? [[LINKEDIN, 'LinkedIn', `<svg class="ghi li" viewBox="-1 0 24 24" aria-hidden="true"><path d="${LI}"/></svg>`]] : [])].map(([u, t, i]) => `<a href="${u}" target="_blank" rel="noopener">${i}<span>${t}</span></a>`).join('');
-const code = (a) => `<a class="gh" href="${GH}/${a.repo}" target="_blank" rel="noopener" title="${a.name} on GitHub">${mark}<span class="sr">${a.name} on GitHub</span></a>`;
+const code = (a) => `<a class="gh" data-code="${a.name}" href="${GH}/${a.repo}" target="_blank" rel="noopener" title="${a.name} on GitHub">${mark}<span class="sr">${a.name} on GitHub</span></a>`;
 const icon = (a, cls = '') => `<img class="icon ${cls}" src="img/icon-${a.id}.webp" width="96" height="96" alt="" decoding="async">`;
 const shot = (a, i, sizes, { lazy = true, alt } = {}) =>
   `<img src="img/${a.id}-${i}-s.webp" srcset="img/${a.id}-${i}-s.webp 400w, img/${a.id}-${i}.webp 780w" sizes="${sizes}" width="390" height="844" alt="${alt ?? `${a.name}: ${a.shots[i - 1][0].toLowerCase()}`}" ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async">`;
@@ -42,7 +42,7 @@ const home = `
     <ul class="beads" aria-label="Jump to an app">${apps.map((a, i) => `<li class="b${i}"><a href="#${a.id}" title="${a.name}" class="via bead" style="--cl:${a.c};--cd:${a.cd}">${icon(a)}<span class="sr">${a.name}</span></a></li>`).join('')}</ul>
   </div>
   <div class="stops">
-  ${main.map((app, i) => { const a = { ...app, ...app.night }; return `<article class="stop ${i % 2 ? 'flip' : ''} ${app.night ? 'night' : ''}" style="${vars(a)}"><div class="wrap">
+  ${main.map((app, i) => { const a = { ...app, ...app.night }; return `<article class="stop ${i % 2 ? 'flip' : ''} ${app.night ? 'night' : ''}" data-seen="Saw ${i + 1}. ${a.name}" style="${vars(a)}"><div class="wrap">
     <div class="txt">${via('gut', a)}<h2><a href="#${a.id}">${icon(a)}<span>${a.name}</span>${ic('right')}</a></h2><p>${a.short}</p><p class="pair"><a class="btn" href="demo/${a.demo}/" data-demo="${a.name}">${a.open || 'Try the demo'}<span class="sr">${a.open ? '' : `: ${a.name}`}</span></a>${code(a)}</p>${via('gut', a)}</div>
     <div class="vis">${art(a)}<a class="phone" href="#${a.id}" tabindex="-1" aria-hidden="true">${screen(a, '(min-width:1000px) 250px, 42vw', { alt: '', lazy: i > 0 })}</a></div>
   </div></article>`; }).join('\n  ')}
@@ -59,7 +59,7 @@ const home = `
       </ul>
     </div>
     <div class="art knot" data-art="M150 0C150 90 120 120 78 112C46 104 46 66 74 66C104 66 100 116 58 124C30 128 14 132 4 146" data-open="1" aria-hidden="true"><svg viewBox="0 0 160 160"><path class="own" d="M150 0C150 90 120 120 78 112C46 104 46 66 74 66C104 66 100 116 58 124C30 128 14 132 4 146"/></svg><svg class="over" viewBox="0 0 160 160"><circle class="nextdot" cx="4" cy="146" r="8"/></svg></div>
-    <p class="nextone">The next one starts here.</p>
+    <p class="nextone" data-seen="Saw the end">The next one starts here.</p>
   </div>
 </section>`;
 
@@ -68,7 +68,7 @@ const seq = main;
 const step = (n, h, body, a) => `<section class="step">${via('num', a)}<span class="n" aria-hidden="true">${n}</span><h2>${h}</h2>${body}</section>`;
 const appPage = (a) => {
   const next = seq[(seq.indexOf(a) + 1) % seq.length];
-  const links = `<a class="btn" href="demo/${a.demo}/" data-demo="${a.name}">${a.open || 'Try the demo'}</a><a class="btn quiet" href="${GH}/${a.repo}" target="_blank" rel="noopener">${mark}See the code</a>`;
+  const links = `<a class="btn" href="demo/${a.demo}/" data-demo="${a.name}">${a.open || 'Try the demo'}</a><a class="btn quiet" data-code="${a.name}" href="${GH}/${a.repo}" target="_blank" rel="noopener">${mark}See the code</a>`;
   return `
 <section class="page ap f-${a.font}" id="${a.id}" data-title="${a.name}" data-bar="${a.hb}" data-ink="${a.hi}" style="${vars(a)}">
   <header class="ahead"><div class="wrap">
@@ -100,6 +100,7 @@ const appPage = (a) => {
 };
 
 const foot = `<footer class="foot"><div class="wrap"><p>Made by Mat, in London.</p><nav aria-label="Footer"><a href="#home">Home</a>${me()}</nav>
+<p class="count">Visits are counted, without cookies or names. <button type="button" id="count">Leave me out</button></p>
 <p class="install" id="ios" hidden>Keep it on your phone: tap Share, then Add to Home Screen.</p><button class="btn quiet" id="install" type="button" hidden>Install this site</button></div></footer>`;
 
 const html = `<!DOCTYPE html>
@@ -129,6 +130,7 @@ ${foot}
 <dialog class="try" id="try" aria-labelledby="t-name"><div class="t-bar"><strong id="t-name"></strong><a class="t-full" target="_blank" rel="noopener">Full size</a><button type="button" class="t-close">Close</button></div><div class="t-phone"></div></dialog>
 <p class="sr" id="say" aria-live="polite"></p>
 <script src="line.js"></script>
+<script src="stats.js"></script>
 <script src="site.js"></script>
 </body>
 </html>
@@ -139,6 +141,12 @@ writeFileSync(OUT + '404.html', `<!DOCTYPE html>
 <style>:root{color-scheme:light dark}body{margin:0;min-height:100vh;display:grid;place-content:center;gap:8px;padding:28px;font:400 1.0625rem/1.5 system-ui,sans-serif;text-align:center}h1{margin:0;font-weight:500}a{color:inherit;display:inline-block;padding:12px}</style></head>
 <body><h1>There’s nothing at this address.</h1><p><a href="/">Go to Made by Mat</a></p></body></html>
 `);
+
+// The apps are counted as one page each. Only these copies are; the code in each app's own repository has no counter.
+if (existsSync(OUT + 'demo')) for (const d of readdirSync(OUT + 'demo')) {
+  const f = `${OUT}demo/${d}/index.html`, page = readFileSync(f, 'utf8');
+  if (!page.includes('/stats.js')) writeFileSync(f, page.replace('</head>', '<script defer src="/stats.js"></script>\n</head>'));
+}
 
 // The offline list is rebuilt each time, with a version made from the files themselves. The demos look after themselves.
 const list = [], walk = (d) => readdirSync(OUT + d).forEach((f) => { const p = d + f; if (/^(demo|source|\.git)$|\.DS_Store/.test(p)) return; statSync(OUT + p).isDirectory() ? walk(p + '/') : list.push(p); });

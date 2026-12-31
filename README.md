@@ -41,6 +41,7 @@ Plain HTML, CSS and JavaScript, with the line drawn as SVG. No libraries.
 | `source/build.mjs` | The home page and the page layout. Joins everything into `index.html` and writes the offline list |
 | `line.js` | Works out the line's path and draws it as you scroll |
 | `site.css`, `site.js` | The look, and everything you can tap |
+| `stats.js` | Counts visits with [Umami](https://umami.is), without cookies. Nothing typed into an app is ever sent |
 | `demo/` | A built copy of each app, so they all open from one address |
 
 ## Good to know

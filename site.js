@@ -18,6 +18,7 @@
     scrollTo(0, clicked || first ? 0 : places.get(p.id) || 0);
     if (!first) { ($('h1', p) || $('#content')).focus({ preventScroll: true }); $('#say').textContent = p.dataset.title; }
     clicked = false; Line.show(p); $$('.gal', p).forEach(arrows); look();
+    Stats.page(p.id === 'home' ? '/' : `/${p.id}`, p.id === 'home' ? 'Home' : p.dataset.title);
   }
   document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return;
     if (a.classList.contains('skip')) { e.preventDefault(); $('#content').focus(); return; }
@@ -65,6 +66,19 @@
   });
   $('.t-close', box).onclick = () => box.close();
   box.addEventListener('close', () => { $('.t-phone', box).replaceChildren(); from?.focus(); });
+
+  // ---------- counting visits (see stats.js) ----------
+  // how far down the home page people get, which code they open, and which screens they enlarge
+  const seen = new IntersectionObserver((l) => l.forEach((x) => { if (!x.isIntersecting) return; seen.unobserve(x.target); Stats.did(x.target.dataset.seen); }), { threshold: .35 });
+  $$('[data-seen]').forEach((x) => seen.observe(x));
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[target=_blank]'), z = e.target.closest('[data-zoom]');
+    if (a && /linkedin\.com/.test(a.href)) Stats.did('Opened LinkedIn');
+    else if (a && /github\.com/.test(a.href)) Stats.did(a.dataset.code ? 'Opened the code' : 'Opened GitHub', a.dataset.code ? { app: a.dataset.code } : undefined);
+    if (z) Stats.did('Enlarged a screen', { app: here.dataset.title });
+  });
+  const count = $('#count'), told = () => { const o = Stats.out(); count.textContent = o ? 'You’re left out. Count me again' : 'Leave me out'; };
+  count.onclick = () => { Stats.leave(!Stats.out()); told(); }; told();
 
   // ---------- on the home screen ----------
   try {
