@@ -9,7 +9,7 @@ A portfolio of nine small apps. One line starts as a signature, runs down the pa
 | App | What it is | | |
 |---|---|---|---|
 | Quick Shop | A shopping list in the order you walk the shop | [Demo](https://matturner-personal.github.io/demo/quick-shop/) | [Code](https://github.com/matturner-personal/quick-shop-demo) |
-| Paris Plan | Three days in Paris with a pushchair | [Demo](https://matturner-personal.github.io/demo/paris-plan/) | [Code](https://github.com/matturner-personal/paris-plan) |
+| Pocket Trip | A whole trip on your phone. The example is Paris | [Demo](https://matturner-personal.github.io/demo/pocket-trip/) | [Code](https://github.com/matturner-personal/pocket-trip) |
 | Twig | Twenty trees, learned one twig at a time | [Demo](https://matturner-personal.github.io/demo/twig/) | [Code](https://github.com/matturner-personal/twig) |
 | Small Steps | A toddler's year in 52 small steps | [Demo](https://matturner-personal.github.io/demo/small-steps/) | [Code](https://github.com/matturner-personal/small-steps) |
 | Home Plan | The family week on one screen | [Demo](https://matturner-personal.github.io/demo/home-plan/) | [Code](https://github.com/matturner-personal/home-plan-demo) |

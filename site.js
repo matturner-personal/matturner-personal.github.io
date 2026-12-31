@@ -7,6 +7,7 @@
 
   // ---------- pages ----------
   function show(first) {
+    if (location.hash === '#paris-plan') history.replaceState(history.state, '', '#pocket-trip');   // its old name
     const id = decodeURIComponent(location.hash.slice(1)), p = pages.get(id) || pages.get('home');
     if (p === here) { if (clicked) scrollTo({ top: 0, behavior: 'smooth' }); clicked = false; return; }
     here?.classList.remove('on'); p.classList.add('on'); here = p;

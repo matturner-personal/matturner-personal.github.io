@@ -1,5 +1,5 @@
 // Turns content/apps.mjs into the site's index.html and offline list. No packages needed: node build.mjs [folder of the site]
-import { existsSync, readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
+import { mkdirSync, existsSync, readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { apps } from './content/apps.mjs';
 
@@ -34,7 +34,7 @@ const art = (a, on) => `<div class="art" data-art="${a.art.d}" style="${on ? `--
 const via = (cls, a) => `<i class="via ${cls}"${a ? ` style="--cl:${a.c};--cd:${a.cd}"` : ''} aria-hidden="true"></i>`;
 
 // ---------- home ----------
-const main = ['quick-shop', 'paris-plan', 'twig', 'small-steps', 'home-plan', 'family-tree', 'heirloom', 'baby-today', 'house-hub'].map((id) => by[id]);
+const main = ['quick-shop', 'pocket-trip', 'twig', 'small-steps', 'home-plan', 'family-tree', 'heirloom', 'baby-today', 'house-hub'].map((id) => by[id]);
 const home = `
 <section class="page" id="home" data-title="Made by Mat">
   <div class="hero wrap">
@@ -152,8 +152,25 @@ writeFileSync(OUT + '404.html', `<!DOCTYPE html>
 <body><h1>There’s nothing at this address.</h1><p><a href="/">Go to Made by Mat</a></p></body></html>
 `);
 
+// An app that has changed its name: its old demo address leads to the new one, and lets go of the offline copy it left on people's phones.
+const MOVED = { 'paris-plan': 'pocket-trip' };
+for (const [was, now] of Object.entries(MOVED)) {
+  mkdirSync(`${OUT}demo/${was}`, { recursive: true });
+  writeFileSync(`${OUT}demo/${was}/index.html`, `<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${by[now].name} has moved</title><meta name="robots" content="noindex"><link rel="canonical" href="../${now}/">
+<script>navigator.serviceWorker?.getRegistration().then((r) => r?.scope === new URL('./', location.href).href && r.update()).catch(() => {});location.replace('../${now}/' + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="1; url=../${now}/"></head>
+<body><p>This app is now called <a href="../${now}/">${by[now].name}</a>.</p></body></html>
+`);
+  writeFileSync(`${OUT}demo/${was}/sw.js`, `// This app moved to ../${now}/. This clears the old offline copy and then removes itself.
+addEventListener('install', () => skipWaiting());
+addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n.startsWith('${was}-')).map((n) => caches.delete(n)))).then(() => registration.unregister())));
+`);
+}
+
 // The apps are counted as one page each. Only these copies are; the code in each app's own repository has no counter.
 if (existsSync(OUT + 'demo')) for (const d of readdirSync(OUT + 'demo')) {
+  if (MOVED[d]) continue;
   const f = `${OUT}demo/${d}/index.html`, page = readFileSync(f, 'utf8');
   if (!page.includes('/stats.js')) writeFileSync(f, page.replace('</head>', '<script defer src="/stats.js"></script>\n</head>'));
 }

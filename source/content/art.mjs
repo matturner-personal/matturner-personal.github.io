@@ -162,4 +162,4 @@ const hub = {
   over: '<path class="tick" data-n="20 180" d="M52 192L74 214L112 170"/><g class="pop" data-n="60 128"><circle class="b" cx="22" cy="130" r="11"/><path d="M18.500 127C18.500 123.500 25.500 123.500 25.500 127C25.500 130 19 132 18.500 135L26 135" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>',
 };
 
-export const ART = { 'quick-shop': quick, 'paris-plan': paris, twig, 'small-steps': steps, 'home-plan': plan, 'family-tree': tree, heirloom: book, 'baby-today': today, 'house-hub': hub };
+export const ART = { 'quick-shop': quick, 'pocket-trip': paris, twig, 'small-steps': steps, 'home-plan': plan, 'family-tree': tree, heirloom: book, 'baby-today': today, 'house-hub': hub };
