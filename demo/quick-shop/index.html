@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Quick Shop</title>
+  <meta name="description" content="Meals in, one route-ordered shopping list out.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F5F7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Quick Shop">
+  <link rel="stylesheet" href="./css/app.css">
+  <script src="./demo.js" data-key="quick-shop-demo" data-text="A demo. The shops, prices and recipes are made up."></script>
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main" tabindex="-1"></main>
+  <nav class="tabbar" aria-label="Main">
+    <a href="#/plan" data-tab="plan"><span class="tab-icon" data-icon="plan"></span><span>Plan</span></a>
+    <a href="#/list" data-tab="list"><span class="tab-icon" data-icon="list"></span><span>List</span></a>
+    <a href="#/shop" data-tab="shop"><span class="tab-icon" data-icon="cart"></span><span>Shop</span></a>
+    <a href="#/stores" data-tab="stores"><span class="tab-icon" data-icon="pin"></span><span>Stores</span></a>
+    <a href="#/settings" data-tab="settings"><span class="tab-icon" data-icon="sliders"></span><span>Settings</span></a>
+  </nav>
+  <div id="toast" class="toast-host" aria-live="polite"></div>
+  <noscript>Quick Shop needs JavaScript.</noscript>
+</body>
+</html>
