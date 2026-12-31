@@ -109,7 +109,7 @@ const appPage = (a) => {
 };
 
 const foot = `<footer class="foot"><div class="wrap"><p>Made by Mat, in London.</p><nav aria-label="Footer"><a href="#top" id="totop">${ic('up')}<span>Back to top</span></a>${me()}</nav>
-<details class="count"><summary>Privacy</summary><p>I count visits with Umami, without cookies or names: which pages are opened, the country and the kind of device. Nothing you type is sent. <button type="button" id="count">Leave me out</button></p></details>
+<details class="count"><summary>Privacy</summary><p>I count visits with Umami, without cookies or names: which pages are opened, roughly where from (country and city) and on what kind of device. Nothing you type is sent. <button type="button" id="count">Leave me out</button></p></details>
 <p class="install" id="ios" hidden>Keep it on your phone: tap Share, then Add to Home Screen.</p><button class="btn quiet" id="install" type="button" hidden>Install this site</button></div></footer>`;
 
 const html = `<!DOCTYPE html>
