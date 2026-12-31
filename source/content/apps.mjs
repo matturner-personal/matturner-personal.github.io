@@ -6,6 +6,7 @@ import { ART } from './art.mjs';
 // art.d = the drawing the line makes, in a 160 x 350 box. It must start at the top edge and end at the bottom edge, heading down.
 
 // demo = the folder under /demo/ where the public version lives; repo = its repository on GitHub
+// extras: two or three things from the app itself, placed next to the words they belong to. [file, width, height, width on the page]
 export const apps = [
   {
     id: 'quick-shop', name: 'Quick Shop', font: 'inter', weight: 700, month: 'November 2026',
@@ -16,6 +17,7 @@ export const apps = [
     edge: ['#F5F5F7', '#F8F8F9'],
     art: ART['quick-shop'],
     facts: [['Made for', 'The weekly shop'], ['Built with', 'JavaScript and IndexedDB'], ['Works', 'Offline, from the home screen'], ['In the demo', 'Three made-up shops and their prices']],
+    extras: { side: ['pizza.webp', 480, 480, 168], why: ['yoghurt.webp', 180, 180, 66], hard: ['ticks.svg', 158, 48, 112] },
     why: 'I wanted to get round the supermarket once, without going back three aisles for the yoghurt. So the list had to know the shop, not just the recipes.',
     what: 'Type in the week’s meals and how many are eating. Quick Shop merges the ingredients, rounds them up to packs you can buy, and sorts them into walking order.',
     built: [
@@ -37,6 +39,7 @@ export const apps = [
     edge: ['#0F3A82', '#0F3A82'],
     art: ART['pocket-trip'],
     facts: [['Made for', 'Our trip in November 2026'], ['Built with', 'One HTML file and a hand-drawn map'], ['Works', 'Offline, from the home screen'], ['In the demo', 'Put in your own dates and hotel']],
+    extras: { edge: ['pram.svg', 280, 256, 118], why: ['ticket.svg', 150, 92, 84], hard: ['map.svg', 170, 118, 96] },
     why: 'We had three days in Paris, one toddler and no taxis. I wanted the timings, food stops and tickets in one place that didn’t need signal.',
     what: 'Each day is a line of stops, drawn on the map and listed underneath with times, snacks and how to pay for every ride.',
     built: [
@@ -57,6 +60,7 @@ export const apps = [
     edge: ['#FCF6ED', '#FCF6ED'],
     art: ART['twig'],
     facts: [['Made for', 'Walks'], ['Built with', 'React, TypeScript, Vite'], ['Works', 'In English and Czech'], ['Code', 'On GitHub']],
+    extras: { side: ['cherry.webp', 560, 648, 178], why: ['conker.webp', 170, 207, 48], learnt: ['sloe.webp', 150, 214, 40] },
     why: 'I wanted to be able to name the trees we walk past. A whole field guide is a lot to carry, so this one shows a single branch and the few things worth noticing.',
     what: 'Open a tree and the picture fills the screen, with the leaf, bud and fruit labelled. There are short notes, an index of all twenty, and a quiz.',
     built: [
@@ -77,7 +81,7 @@ export const apps = [
     edge: ['#7FE0A0', '#FFFFFF'],
     art: ART['small-steps'],
     facts: [['Made for', 'Two parents and one toddler'], ['Built with', 'JavaScript, and Firebase for our copy'], ['Works', 'In English and Czech'], ['In the demo', 'Leo, Nina and Milo, partway through the year']],
-    stickers: { edge: 'bear', why: 'hedgehog', hard: 'parrot' },   // the app's own animals, three at most
+    extras: { edge: ['bear.svg', 134, 150, 100], why: ['hedgehog.svg', 134, 150, 62], hard: ['parrot.svg', 134, 150, 62] },
     why: 'A year with a toddler goes fast. We wanted a plan based on good evidence, small enough to follow after a bad night.',
     what: 'One step a week, 180 games for things you already own, songs, books and outings. Both parents tick things off and see each other’s notes.',
     built: [
@@ -98,6 +102,7 @@ export const apps = [
     edge: ['#FFFFFF', '#FFFFFF'],
     art: ART['home-plan'],
     facts: [['Made for', 'Both of us, every evening'], ['Built with', 'JavaScript, and Firebase for our copy'], ['Works', 'On two phones at once'], ['In the demo', 'A made-up family, with weeks already filled in']],
+    extras: { edge: ['pair.svg', 184, 116, 128], hard: ['days.svg', 190, 54, 124] },
     why: 'Who is up early, who does bath, who gets an evening off. We were working it out again every day, so now the week does it for us.',
     what: 'The week is a grid with a colour for each parent. Dinners, a to-do list and the monthly money sit next to it, and a look back adds it all up.',
     built: [
@@ -118,6 +123,7 @@ export const apps = [
     edge: ['#FFFFFF', '#FFFFFF'],
     art: ART['family-tree'],
     facts: [['Made for', 'My family in Czechia'], ['Built with', 'JavaScript, SVG, Node'], ['Works', 'In Czech and English'], ['In the demo', 'The Lípas, a family who never existed']],
+    extras: { edge: ['babicka.webp', 240, 240, 104], why: ['letter.webp', 190, 168, 66], learnt: ['unknown.svg', 100, 100, 54] },
     why: 'Our stories were in letters, old papers and my grandparents’ heads. I wanted them somewhere the whole family could open on a phone.',
     what: 'It starts with one person and climbs back through four branches. You can read it as a tree, a fan, a timeline, a map or a box of papers.',
     built: [
@@ -138,6 +144,7 @@ export const apps = [
     edge: ['#5D2824', '#4E221E'],
     art: ART['heirloom'],
     facts: [['Made for', 'My wife and her family'], ['Built with', 'JavaScript, SVG, Node'], ['Works', 'Offline, once opened'], ['In the demo', 'The Wrens, 95 people who never existed']],
+    extras: { edge: ['portrait.webp', 240, 299, 96], why: ['photo.webp', 220, 152, 82], hard: ['key.svg', 210, 330, 40] },
     why: 'Once my side had a tree, my wife’s needed one too. Hers had to feel different: aged paper, oxblood cloth and photographs you find as you go.',
     what: 'There’s a front page that changes every day, a map of the crossings, a fan of every ancestor, a grove of trees and the stories in between.',
     built: [
@@ -158,6 +165,7 @@ export const apps = [
     edge: ['#F5F1E9', '#FFFCF7'],
     art: ART['baby-today'],
     facts: [['Made for', 'A minute in the morning'], ['Built with', 'React, TypeScript, Vite'], ['Works', 'On one phone, nothing sent anywhere'], ['In the demo', 'Milo, or your own child’s name and birthday']],
+    extras: { edge: ['sleeper.svg', 260, 420, 84], why: ['comma.svg', 130, 210, 32] },
     why: 'Babies change every week and the days blur. I wanted a calm page that said exactly how old our son is and gave us one idea for today.',
     what: 'An age to the minute, one thing to notice, one thing to play, one meal and a place to write down what happened.',
     built: [
@@ -178,6 +186,7 @@ export const apps = [
     edge: ['#3B4A2C', '#3B4A2C'],
     art: ART['house-hub'],
     facts: [['Made for', 'Everything the house forgets'], ['Built with', 'React, TypeScript, and Firebase if you want it'], ['Works', 'As the first draft of all the others'], ['In the demo', 'A made-up house with a busy week']],
+    extras: { edge: ['dona.svg', 104, 104, 100], why: ['note.svg', 130, 116, 64], learnt: ['two.webp', 230, 143, 88] },
     why: 'Tasks, dates and shopping were spread over two phones and two memories. I wanted one place to throw them.',
     what: 'You write a messy line and it suggests whether that’s a task, a date, a reminder or something to buy. A helper called Dona sums up the day.',
     built: [

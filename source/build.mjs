@@ -63,8 +63,8 @@ const home = `
 
 // ---------- one page per app ----------
 const seq = main;
-const sticker = (a, at) => a.stickers?.[at] ? `<img class="stk stk-${at}" src="img/sticker-${a.stickers[at]}.svg" width="134" height="150" alt="" decoding="async">` : '';
-const step = (n, h, body, a, at) => `<section class="step">${via('num', a)}<span class="n" aria-hidden="true">${n}</span><h2>${h}${sticker(a, at)}</h2>${body}</section>`;
+const extra = (a, at) => { const e = a.extras?.[at]; return e ? `<img class="ex ex-${at}" style="--w:${e[3]}px" src="img/el-${e[0]}" width="${e[1]}" height="${e[2]}" alt="" decoding="async">` : ''; };
+const step = (n, h, body, a, at) => `<section class="step">${via('num', a)}<span class="n" aria-hidden="true">${n}</span><h2>${a.extras?.[at] ? `<span>${h}</span>${extra(a, at)}` : h}</h2>${body}</section>`;
 const appPage = (a) => {
   const next = seq[(seq.indexOf(a) + 1) % seq.length];
   const links = `<a class="btn" href="demo/${a.demo}/" data-demo="${a.name}">${a.open || 'Try the demo'}</a><a class="btn quiet" data-code="${a.name}" href="${GH}/${a.repo}" target="_blank" rel="noopener">${mark}See the code</a>`;
@@ -79,9 +79,9 @@ const appPage = (a) => {
       <p class="cta">${links}</p>
 ${a.facts.some(([k]) => k === 'In the demo') ? '      <p class="safe">Try anything. What you type stays on your device.</p>\n' : ''}    </div>
     ${via('start')}
-    <div class="a-phone"><div class="frame">${via('behind')}${via('under')}${screen(a, '(min-width:1000px) 280px, 240px', { lazy: true })}</div></div>${sticker(a, 'edge')}
+    <div class="a-phone"><div class="frame">${via('behind')}${via('under')}${screen(a, '(min-width:1000px) 280px, 240px', { lazy: true })}</div></div>${extra(a, 'edge')}
   </div></header>
-  <div class="wrap abody">
+  <div class="wrap abody">${extra(a, 'side')}
     ${via('g-in', a)}
     <dl class="facts">${a.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
     <div class="steps">
@@ -91,7 +91,7 @@ ${a.facts.some(([k]) => k === 'In the demo') ? '      <p class="safe">Try anythi
         <div class="gbtn"><button type="button" data-dir="-1" aria-label="Previous screen">${ic('left')}</button><button type="button" data-dir="1" aria-label="Next screen">${ic('right')}</button></div></div>`, a)}
       ${step(3, 'How it’s built', `<ul class="built">${a.built.map(([b, t]) => `<li><strong>${b}</strong> ${t}</li>`).join('')}</ul>`, a)}
       ${step(4, 'The hard bit', `<p>${a.hard}</p>`, a, 'hard')}
-      ${step(5, 'What I learnt', `<p>${a.learnt}</p>`, a)}
+      ${step(5, 'What I learnt', `<p>${a.learnt}</p>`, a, 'learnt')}
       ${via('g-out', a)}
     </div>
   </div>
@@ -172,7 +172,7 @@ const list = [], walk = (d) => readdirSync(OUT + d).forEach((f) => { const p = d
 walk('');
 const files = list.filter((f) => !/^(sw\.js|404\.html|README\.md|LICENSE|\.\w+)$/.test(f)).sort();
 const h = createHash('sha256'); files.forEach((f) => h.update(readFileSync(OUT + f)));
-const core = files.filter((f) => !/^img\/.*\d\.webp$/.test(f)).map((f) => /^([\w-]+\.(css|js)|img\/.+)$/.test(f) ? ver(f) : f);
+const core = files.filter((f) => !/^img\/(.*\d|el-.*)\.webp$/.test(f)).map((f) => /^([\w-]+\.(css|js)|img\/.+)$/.test(f) ? ver(f) : f);
 writeFileSync(OUT + 'sw.js', `// Written by build.mjs. Keeps the portfolio working offline and updates it in the background.
 // Other sites live under the same address (/demo/ and any project page), so this one only touches its own files and caches.
 const NAME = 'made-by-mat-', V = NAME + '${h.digest('hex').slice(0, 10)}', CORE = ${JSON.stringify(['./', ...core])};
