@@ -5,7 +5,7 @@ import { apps } from './content/apps.mjs';
 
 const OUT = (process.argv[2] || new URL('..', import.meta.url).pathname).replace(/\/?$/, '/');
 const GH = 'https://github.com/matturner-personal';
-const LINKEDIN = '';   // paste the full address of the profile here and the links appear
+const LINKEDIN = 'https://www.linkedin.com/in/matejturner/';   // paste the full address of the profile here and the links appear
 
 const by = Object.fromEntries(apps.map((a) => [a.id, a]));
 const SIG = 'M8 90C14 70 26 58 34 64C42 72 36 110 32 138C36 100 52 60 72 60C90 60 84 98 80 138C84 100 100 60 120 60C140 60 132 98 129 120C127 140 142 144 154 128C164 114 170 86 184 72C198 58 216 60 226 72C210 56 186 64 176 92C166 122 178 142 196 138C214 134 224 104 228 70C224 98 220 120 226 132C234 147 256 128 266 100C274 76 280 44 282 12C278 48 270 92 270 116C270 138 286 142 302 134C312 129 320 125 330 124';
