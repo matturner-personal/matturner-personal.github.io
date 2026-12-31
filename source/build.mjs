@@ -50,8 +50,8 @@ const home = `
   </div>
   <button type="button" class="explore" id="more">Scroll to explore${ic('down')}</button>
   <div class="stops">
-  ${main.map((app, i) => { const a = { ...app, ...app.night }; return `<article class="stop ${i % 2 ? 'flip' : ''} ${app.night ? 'night' : ''}" data-seen="Saw ${i + 1}. ${a.name}" style="${vars(a)}"><div class="wrap">
-    <div class="txt">${via('gut', a)}<h2><a href="#${a.id}">${icon(a)}<span>${a.name}</span>${ic('right')}</a></h2><p>${a.short}</p><p class="pair"><a class="btn" href="demo/${a.demo}/" data-demo="${a.name}">${a.open || 'Try the demo'}<span class="sr">${a.open ? '' : `: ${a.name}`}</span></a>${code(a)}</p>${via('gut', a)}</div>
+  ${main.map((app, i) => { const a = { ...app, ...app.night }; return `<article data-stop="${a.id}" class="stop ${i % 2 ? 'flip' : ''} ${app.night ? 'night' : ''}" data-seen="Saw ${i + 1}. ${a.name}" style="${vars(a)}"><div class="wrap">
+    <div class="txt">${via('gut', a)}<h2><a href="#${a.id}">${icon(a)}<span>${a.name}</span></a></h2><p>${a.short}</p><p class="pair"><a class="btn" href="demo/${a.demo}/" data-demo="${a.name}">Try it<span class="sr">: ${a.name}</span></a><a class="btn quiet" href="#${a.id}">Read more<span class="sr"> about ${a.name}</span></a>${code(a)}</p>${via('gut', a)}</div>
     <div class="vis">${art(a)}<a class="phone" href="#${a.id}" tabindex="-1" aria-hidden="true">${screen(a, '(min-width:1000px) 250px, 42vw', { alt: '', lazy: i > 0 })}</a></div>
   </div></article>`; }).join('\n  ')}
   </div>
@@ -81,6 +81,7 @@ const appPage = (a) => {
 <section class="page ap f-${a.font}" id="${a.id}" data-title="${a.name}" data-bar="${a.hb}" data-ink="${a.hi}" style="${vars(a)}">
   <header class="ahead"><div class="wrap">
     <div class="a-text">
+      <a class="back" href="#home" data-back>${ic('left')}Back to all apps</a>
       <p class="when">${a.month}</p>
       <h1 tabindex="-1" style="font-weight:${a.weight}">${a.name}</h1>
       <p class="a-line">${a.line}</p>
@@ -108,7 +109,7 @@ const appPage = (a) => {
 };
 
 const foot = `<footer class="foot"><div class="wrap"><p>Made by Mat, in London.</p><nav aria-label="Footer"><a href="#top" id="totop">${ic('up')}<span>Back to top</span></a>${me()}</nav>
-<p class="count">Visits are counted, without cookies or names. <button type="button" id="count">Leave me out</button></p>
+<details class="count"><summary>Privacy</summary><p>I count visits with Umami, without cookies or names: which pages are opened, the country and the kind of device. Nothing you type is sent. <button type="button" id="count">Leave me out</button></p></details>
 <p class="install" id="ios" hidden>Keep it on your phone: tap Share, then Add to Home Screen.</p><button class="btn quiet" id="install" type="button" hidden>Install this site</button></div></footer>`;
 
 const html = `<!DOCTYPE html>

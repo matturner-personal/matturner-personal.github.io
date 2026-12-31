@@ -43,13 +43,21 @@ const Line = (() => {
       if (a !== b && (flat || y1 > y0 + 1)) { const id = 'g' + segs.length, g = defs.appendChild(el('linearGradient', { id, gradientUnits: 'userSpaceOnUse', ...(flat ? { x1: x0, y1: 0, x2: x1, y2: 0 } : { x1: 0, y1: y0, x2: 0, y2: y1 }) })); g.append(el('stop', { offset: .2, 'stop-color': a }), el('stop', { offset: .8, 'stop-color': b })); stroke = `url(#${id})`; }
       ahead.appendChild(el('path', { d, stroke })); segs.push({ q: svg.appendChild(el('path', { d, stroke })), a, c: b, art, y0: Math.min(y0, y1), y1: Math.max(y0, y1) });
     };
-    list.forEach((n, i) => { if (i) add(join(list[i - 1], n), list[i - 1].c, n.c); if (n.d) add(n.d, n.c, n.c, n.n); if (n.x) add(n.x, n.c, n.c); });
+    // the bar of the t draws itself as the dot runs past the foot of the t, so the dot never has to go back for it
+    const bar = (d, stroke) => { ahead.appendChild(el('path', { d, stroke })); segs.at(-1).bar = { q: svg.appendChild(el('path', { d, stroke })), d }; };
+    list.forEach((n, i) => { if (i) add(join(list[i - 1], n), list[i - 1].c, n.c); if (n.d) add(n.d, n.c, n.c, n.n); if (n.x) bar(n.x, n.c); });
     page.appendChild(svg);
-    total = 0; for (const s of segs) { s.len = s.q.getTotalLength(); s.at = total; total += s.len; s.bits = s.art ? bits(s) : []; }
+    total = 0; for (const s of segs) { s.len = s.q.getTotalLength(); s.at = total; total += s.len; s.bits = s.art ? bits(s) : []; if (s.bar) foot(s); }
     tip = svg.appendChild(el('circle', { class: 'tip', r: 9 })); box = W + 'x' + H; pace = Math.max(1, Math.min(1.9, W / 560)); speed = 0;
     if (quiet()) { now = goal = total; paint(); return; }
     if (!keep) { now = goal = 0; } else if (first) now = Math.min(now, total); else { goal = 0; goal = now = reach(); }
     paint(); aim();
+  }
+  // the lowest point after the top of the t (the bar crosses there): that is when the bar starts
+  function foot(s) {
+    const [bx, by, ex] = ends(s.bar.d), mid = (bx + ex) / 2, p = (l) => s.q.getPointAtLength(l), step = s.len / 240; let l = s.len, low = -1, at = s.len;
+    for (; l > 0; l -= step) { const c = p(l); if (c.y < by && Math.abs(c.x - mid) < (ex - bx)) break; if (c.y > low) { low = c.y; at = l; } }
+    s.bar.at = at; s.bar.len = s.bar.q.getTotalLength(); s.bar.q.style.display = 'none';
   }
   // the finer details of a drawing: find the moment the line comes past each one
   function bits(s) {
@@ -87,6 +95,10 @@ const Line = (() => {
       const l = Math.max(0, Math.min(s.len, now - s.at)), f = l <= 0 && s.len > .5 ? 0 : l >= s.len - .5 ? 2 : 1;
       if (f !== s.f || f === 1) { s.q.style.display = f ? '' : 'none'; s.q.style.strokeDasharray = f === 1 ? `${l} ${s.len + 20}` : ''; s.f = f; for (const b of s.bits) if (b.in !== (f === 2 || l > b.at)) b.e.classList.toggle('in', b.in = f === 2 || l > b.at); }
       if (f === 1 || (l > 0 && now <= s.at + s.len)) at = [s, l];
+      if (s.bar && s.bar.on !== (l >= s.bar.at)) {
+        const { q, len } = s.bar; s.bar.on = l >= s.bar.at; q.style.display = s.bar.on ? '' : 'none';
+        if (s.bar.on && f === 1 && !quiet()) q.animate([{ strokeDasharray: `0 ${len + 20}` }, { strokeDasharray: `${len} ${len + 20}` }], { duration: 300, easing: 'cubic-bezier(.4, 0, .3, 1)' });
+      }
     }
     if (at) { const p = at[0].q.getPointAtLength(at[1]); tipY = p.y; tip.setAttribute('cx', p.x); tip.setAttribute('cy', p.y); tip.setAttribute('fill', at[1] < at[0].len * .5 ? at[0].a : at[0].c); }
     tip.style.display = now <= 0 || now >= total ? 'none' : '';

@@ -2,7 +2,7 @@
 {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement;
   const pages = new Map($$('.page').map((p) => [p.id, p])), places = new Map();
-  let here = null, clicked = false;
+  let here = null, clicked = false, back = '';
   history.scrollRestoration = 'manual';
 
   // ---------- pages ----------
@@ -15,7 +15,9 @@
     const bar = $('#bar'); bar.style.setProperty('--bar', p.dataset.bar || ''); bar.style.setProperty('--barink', p.dataset.ink || '');
     for (const m of $$('meta[name=theme-color]')) { m.dataset.own ??= m.content; m.content = p.dataset.bar || m.dataset.own; }
     // a tapped link starts at the top; Back returns to where you were
-    scrollTo(0, clicked || first ? 0 : places.get(p.id) || 0);
+    const was = first ? null : places.get(p.id);
+    if (back && was == null) $(`[data-stop="${back}"]`).scrollIntoView({ block: 'start' }); else scrollTo(0, clicked || first ? 0 : was || 0);
+    back = '';
     if (!first) { ($('h1', p) || $('#content')).focus({ preventScroll: true }); $('#say').textContent = p.dataset.title; }
     clicked = false; Line.show(p); $$('.gal', p).forEach(arrows); look(true);
     Stats.page(p.id === 'home' ? '/' : `/${p.id}`, p.id === 'home' ? 'Home' : p.dataset.title);
@@ -23,6 +25,8 @@
   document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return;
     if (a.id === 'totop') { e.preventDefault(); scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); ($('h1', here) || $('#content')).focus({ preventScroll: true }); return; }
     if (a.classList.contains('skip')) { e.preventDefault(); $('#content').focus(); return; }
+    // "Back to all apps" returns to where you were, or to this app's place on the home page if you came straight here
+    if ('back' in a.dataset) { back = here.id; return; }
     clicked = true; if (a.hash === location.hash || (a.hash === '#home' && !location.hash)) { e.preventDefault(); show(); } });
   addEventListener('hashchange', () => show());
   // The links under the signature. As they reach the banner they lose their words, and the icons slide along to its right-hand end. Scrolling back undoes it.
