@@ -84,17 +84,11 @@ ${paw(126, 284, 200, '150 280')}${paw(136, 302, 200, '150 300')}${paw(122, 318, 
 };
 
 // ---------- Home Plan: the house, with the week in its windows ----------
-const week = ['MBMMBBM', 'BMBMBMB', 'MMBBMBM', 'BMMBMMB'];
+const week = ['MBMBMBM', 'BMBMMBM', 'MBMBBMM', 'BMBMMBB', 'MBBMBMB', 'BMMBMBM'];   // the drawing is as plain as the app: an outline and two colours
 const plan = {
   d: route([[80, 0], [80, 56, 0], [152, 126, 14], [152, 292, 18], [8, 292, 18], [8, 126, 14], [80, 56, 0], [8, 126, 14], [8, 350]], 16),
-  under: `<g data-n="116 91"><path class="roof" d="M112 100L112 56L128 56L128 110Z"/><path class="th" d="M109 56L131 56"/><g class="smoke"><circle cx="121" cy="44" r="4"/><circle cx="126" cy="33" r="5.500"/><circle cx="134" cy="19" r="7"/></g></g>
-<path class="tint" d="M80 56L152 126L152 274Q152 292 134 292L26 292Q8 292 8 274L8 126Z"/>
-<g data-n="152 160"><circle class="lit" cx="80" cy="99" r="11"/><path class="th" d="M80 88L80 110M69 99L91 99"/><circle class="th" cx="80" cy="99" r="11"/></g>
-<path class="th" data-n="152 200" d="M18 130L142 130M18 224L142 224"/>
-<g data-n="110 292"><path class="door" d="M65 291L65 252Q65 238 80 238Q95 238 95 252L95 291Z"/><circle class="gold" cx="89" cy="267" r="2.300"/><path class="th" d="M58 291L102 291"/><rect class="lit" x="108" y="240" width="32" height="28" rx="3"/><path class="th" d="M124 240L124 268M108 254L140 254M105 270L143 270"/></g>
-<g data-n="40 292"><rect class="lit" x="20" y="240" width="32" height="28" rx="3"/><path class="th" d="M36 240L36 268M20 254L52 254M17 270L55 270"/></g>
-<g data-n="8 300" class="g"><circle cx="30" cy="289" r="7"/><circle cx="41" cy="290" r="5.500"/><circle cx="122" cy="289" r="7"/><circle cx="133" cy="290" r="5.500"/></g>`,
-  over: week.map((r, j) => `<g data-n="152 ${150 + j * 34}">${[...r].map((k, i) => `<circle class="${k.toLowerCase()}" cx="${23 + i * 19}" cy="${146 + j * 20.5}" r="6.300"/>`).join('')}</g>`).join(''),
+  under: '',
+  over: week.map((r, j) => `<g data-n="152 ${140 + j * 25}">${[...r].map((k, i) => `<circle class="${k.toLowerCase()}" cx="${23 + i * 19}" cy="${145 + j * 24}" r="6.300"/>`).join('')}</g>`).join(''),
 };
 
 // ---------- Family Tree: four generations, each one a face ----------

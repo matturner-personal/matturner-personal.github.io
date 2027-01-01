@@ -34,7 +34,7 @@ const art = (a, on) => `<div class="art" data-art="${a.art.d}" style="${on ? `--
 const via = (cls, a) => `<i class="via ${cls}"${a ? ` style="--cl:${a.c};--cd:${a.cd}"` : ''} aria-hidden="true"></i>`;
 
 // ---------- home ----------
-const main = ['quick-shop', 'pocket-trip', 'twig', 'small-steps', 'home-plan', 'family-tree', 'heirloom', 'baby-today', 'house-hub'].map((id) => by[id]);
+const main = apps;   // the order on the home page and in Next stop is the order in content/apps.mjs
 const home = `
 <section class="page" id="home" data-title="Made by Mat">
   <div class="hero wrap">

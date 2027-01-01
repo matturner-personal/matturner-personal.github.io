@@ -9,15 +9,14 @@ A portfolio of nine small apps. One line starts as a signature, runs down the pa
 | App | What it is | | |
 |---|---|---|---|
 | Quick Shop | A shopping list in the order you walk the shop | [Demo](https://matturner-personal.github.io/demo/quick-shop/) | [Code](https://github.com/matturner-personal/quick-shop-demo) |
-| Pocket Trip | A whole trip on your phone. The example is Paris | [Demo](https://matturner-personal.github.io/demo/pocket-trip/) | [Code](https://github.com/matturner-personal/pocket-trip) |
+| Family Tree | Eleven generations you can climb | [Demo](https://matturner-personal.github.io/demo/family-tree/) | [Code](https://github.com/matturner-personal/family-tree) |
 | Twig | Twenty trees, learned one twig at a time | [Demo](https://matturner-personal.github.io/demo/twig/) | [Code](https://github.com/matturner-personal/twig) |
 | Small Steps | A toddler's year in 52 small steps | [Demo](https://matturner-personal.github.io/demo/small-steps/) | [Code](https://github.com/matturner-personal/small-steps) |
-| Home Plan | The family week on one screen | [Demo](https://matturner-personal.github.io/demo/home-plan/) | [Code](https://github.com/matturner-personal/home-plan-demo) |
-| Family Tree | Eleven generations you can climb | [Demo](https://matturner-personal.github.io/demo/family-tree/) | [Code](https://github.com/matturner-personal/family-tree) |
+| Pocket Trip | A whole trip on your phone. The example is Paris | [Demo](https://matturner-personal.github.io/demo/pocket-trip/) | [Code](https://github.com/matturner-personal/pocket-trip) |
+| Home Plan | One week, one screen, two colours | [Demo](https://matturner-personal.github.io/demo/home-plan/) | [Code](https://github.com/matturner-personal/home-plan-demo) |
 | Heirloom | A family tree bound like an old book | [Demo](https://matturner-personal.github.io/demo/heirloom/) | [Code](https://github.com/matturner-personal/heirloom) |
 | Baby, Today | How old they are right now, and one small thing to do | [Demo](https://matturner-personal.github.io/demo/baby-today/) | [Code](https://github.com/matturner-personal/baby-today) |
 | House Hub | One shared inbox for the house | [Demo](https://matturner-personal.github.io/demo/house-hub/) | [Code](https://github.com/matturner-personal/house-hub) |
-
 The people, prices and plans in the demos are made up.
 
 ## Run it

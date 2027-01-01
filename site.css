@@ -91,6 +91,7 @@ ul,ol{margin:0;padding:0;list-style:none}a{color:inherit}button{font:inherit;col
 
 /* home: stops. Each app has its own ground, so it is always clear where one ends and the next begins */
 .stop{--bg:color-mix(in srgb,var(--c) var(--ground),var(--pg));background:var(--bg);color:var(--ink);padding:58px 0 66px;overflow:clip}
+[data-stop="home-plan"]{--ground:0%}[data-stop="home-plan"] .art{--mix:0%}   /* plain on purpose */
 .night{--bg:#0C1D49;--ink:#fff;--soft:#CBD7F3;--m:#5B9BF0;--b:#FF7A66;--g:#4E9C78;--dark:inline}
 .vis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.flip .art{order:2}
 /* a phone: a thin black edge, and the screen carried on past the app at the top and bottom, as on a real one, so nothing is cut off */
