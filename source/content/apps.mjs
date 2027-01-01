@@ -18,8 +18,13 @@ export const apps = [
     art: ART['quick-shop'],
     facts: [['Made for', 'The weekly shop'], ['Built with', 'JavaScript and IndexedDB'], ['Works', 'Offline, from the home screen'], ['In the demo', 'Three made-up shops and their prices']],
     extras: { side: ['trolley.svg', 350, 316, 172], why: ['pot.svg', 120, 130, 54], what: ['tabs.svg', 196, 56, 122], hard: ['ticks.svg', 158, 48, 112], learnt: ['nosignal.svg', 104, 130, 46] },
-    why: 'I wanted to get round the supermarket once, without going back three aisles for the yoghurt. So the list had to know the shop, not just the recipes.',
-    what: 'Type in the week’s meals and how many are eating. Quick Shop merges the ingredients, rounds them up to packs you can buy, and sorts them into walking order.',
+    why: 'I started by asking if I could get the layout of our supermarket. Shops don’t publish it, so I typed out my route from memory and built the app around that. I wanted to hand over the week’s meals and walk the shop in a straight line.',
+    what: 'Type in the week’s meals and how many are eating. Quick Shop merges the ingredients, rounds them up to packs you can buy, adds up the price and sorts it all into walking order.',
+    best: [
+      ['You go round once.', 'Everything is in the order you reach it, and frozen always comes last.'],
+      ['You buy it once.', 'Three meals with onions become one line, in a size the shop sells.'],
+      ['You know the total before you leave,', 'and you can compare the same list at another shop.'],
+    ],
     built: [
       ['On the phone', 'is where the data lives. Meals, lists and prices sit in the browser’s own database, so it works with no signal.'],
       ['Our own copy', 'has a small server that looks up recipes and prices. In the demo, the browser answers those questions itself.'],
@@ -39,8 +44,13 @@ export const apps = [
     art: ART['family-tree'],
     facts: [['Made for', 'My family in Czechia'], ['Built with', 'JavaScript, SVG, Node'], ['Works', 'In Czech and English'], ['In the demo', 'The Lípas, a family who never existed']],
     extras: { edge: ['babicka.webp', 240, 240, 104], why: ['letter.webp', 190, 168, 66], learnt: ['unknown.svg', 100, 100, 54] },
-    why: 'Our stories were in letters, old papers and my grandparents’ heads. I wanted them somewhere the whole family could open on a phone.',
+    why: 'I saw someone else’s family tree online and asked Claude if we could make one for us. It interviewed me first. Our stories were in letters, old papers and my grandparents’ heads, and I wanted them somewhere the whole family could open on a phone.',
     what: 'It starts with one person and climbs back through four branches. You can read it as a tree, a fan, a timeline, a map or a box of papers.',
+    best: [
+      ['It starts with you.', 'Tap and the branch grows, so eleven generations never land on you at once.'],
+      ['Ours came from real archives.', 'With AI, I could search Czech, Polish and German records, then add what my family remembered.'],
+      ['Everyone can read it.', 'Every story is in Czech and English, and my grandmother has already sent a correction.'],
+    ],
     built: [
       ['The tree, fan and map', 'are all drawn by the app itself, with no charting library.'],
       ['The Lípas', 'are invented: 123 ancestors, with their faces, photographs and papers all drawn by scripts.'],
@@ -62,6 +72,11 @@ export const apps = [
     extras: { side: ['cherry.webp', 560, 648, 178], why: ['conker.webp', 170, 207, 48], learnt: ['sloe.webp', 150, 214, 40] },
     why: 'I wanted to be able to name the trees we walk past. A whole field guide is a lot to carry, so this one shows a single branch and the few things worth noticing.',
     what: 'Open a tree and the picture fills the screen, with the leaf, bud and fruit labelled. There are short notes, an index of all twenty, and a quiz.',
+    best: [
+      ['You learn by looking.', 'One branch and a few labels show you what to check on the real tree.'],
+      ['It works with one hand.', 'The picture, the index and the quiz each fit one phone screen.'],
+      ['The quiz is fair.', 'All twenty trees come up before one repeats.'],
+    ],
     built: [
       ['Twenty plates', 'are printed onto the page by blending, so the white paper behind them disappears.'],
       ['Labels', 'are placed in percentages of the picture, so they stay on the right bud at any size.'],
@@ -81,8 +96,13 @@ export const apps = [
     art: ART['small-steps'],
     facts: [['Made for', 'Two parents and one toddler'], ['Built with', 'JavaScript, and Firebase for our copy'], ['Works', 'In English and Czech'], ['In the demo', 'Leo, Nina and Milo, partway through the year']],
     extras: { edge: ['bear.svg', 134, 150, 100], why: ['hedgehog.svg', 134, 150, 62], hard: ['parrot.svg', 134, 150, 62] },
-    why: 'A year with a toddler goes fast. We wanted a plan based on good evidence, small enough to follow after a bad night.',
+    why: 'I asked what we could really influence in our toddler’s next year, and what the evidence says. The full answer was a long plan. We needed something small enough to follow after a bad night, so it became one step a week.',
     what: 'One step a week, 180 games for things you already own, songs, books and outings. Both parents tick things off and see each other’s notes.',
+    best: [
+      ['The plan changes with you.', 'Seven short checks during the year say whether to go on, slow down or start something early.'],
+      ['There’s always something to do.', 'Tap “stuck indoors” or “while you cook” and it suggests a game.'],
+      ['It shows its sources.', 'You can see where the ideas come from and how strong the evidence is.'],
+    ],
     built: [
       ['One file', 'holds the whole app, put together from small ones by a script.'],
       ['Our own copy', 'uses Firebase to keep two phones in step. The demo saves to yours and nowhere else.'],
@@ -103,8 +123,13 @@ export const apps = [
     art: ART['pocket-trip'],
     facts: [['Made for', 'Our trip in November 2026'], ['Built with', 'One HTML file and a hand-drawn map'], ['Works', 'Offline, from the home screen'], ['In the demo', 'Put in your own dates and hotel']],
     extras: { edge: ['pram.svg', 280, 256, 118], why: ['ticket.svg', 150, 92, 84], hard: ['map.svg', 170, 118, 96] },
-    why: 'We had three days in Paris, one toddler and no taxis. I wanted the timings, food stops and tickets in one place that didn’t need signal.',
+    why: 'It began as a written plan for three days in Paris with a pushchair, a backpack and no taxis. Then I wanted a map, snack stops and how to buy each ticket, all in one place. That was too much for a document, so it became an app.',
     what: 'Each day is a line of stops, drawn on the map and listed underneath with times, snacks and how to pay for every ride.',
+    best: [
+      ['There’s nothing to look up.', 'It tells you how to pay for every bus, metro and funicular ride before you’re standing at the gate.'],
+      ['It works underground.', 'After the first visit, the whole trip is on your phone, map included.'],
+      ['A day reads like a metro line.', 'One red line, numbered stops, and dots where you ride.'],
+    ],
     built: [
       ['The map', 'is a drawing you can drag and pinch, made in SVG.'],
       ['Offline', 'comes from a service worker that keeps the whole trip after the first visit.'],
@@ -124,8 +149,13 @@ export const apps = [
     art: ART['home-plan'],
     facts: [['Made for', 'Both of us, every evening'], ['Built with', 'JavaScript, and Firebase for our copy'], ['Works', 'On two phones at once'], ['In the demo', 'A made-up family, with weeks already filled in']],
     extras: { hard: ['days.svg', 190, 54, 124] },
-    why: 'Who is up early, who does bath, who gets an evening off. We were working it out again every day, so now the week does it for us.',
+    why: 'Who is up early, who gets the lie-in, who does bath, who gets an evening off. We didn’t know yet what our routine should be, so everything had to be easy to move. And it couldn’t turn into a competition.',
     what: 'The week is a plain grid, with one colour for each parent. The to-do list, the monthly money and a look back are one tap away, so the week stays clear.',
+    best: [
+      ['You can read it at a glance.', 'It’s black and white, with one colour for each parent and nothing else to learn.'],
+      ['It isn’t a contest.', 'Goals are shared, and your own time is measured against your own aim.'],
+      ['It spots the gaps.', 'If you’re both busy and nobody has the little one, it says so.'],
+    ],
     built: [
       ['One page', 'and a shared database in our own copy. The demo keeps everything on your phone.'],
       ['Routines', 'keep dated versions, so changing next month never rewrites last month.'],
@@ -145,8 +175,13 @@ export const apps = [
     art: ART['heirloom'],
     facts: [['Made for', 'My wife and her family'], ['Built with', 'JavaScript, SVG, Node'], ['Works', 'Offline, once opened'], ['In the demo', 'The Wrens, 95 people who never existed']],
     extras: { edge: ['portrait.webp', 240, 299, 96], why: ['photo.webp', 220, 152, 82], hard: ['key.svg', 210, 330, 40] },
-    why: 'Once my side had a tree, my wife’s needed one too. Hers had to feel different: aged paper, oxblood cloth and photographs you find as you go.',
+    why: 'Once my side had a tree, my wife’s needed one too. She wanted it to feel more like a book than an app, and chose the look from mock-ups: aged paper, oxblood cloth and photographs you find as you go.',
     what: 'There’s a front page that changes every day, a map of the crossings, a fan of every ancestor, a grove of trees and the stories in between.',
+    best: [
+      ['The map moves.', 'Press play and the family’s journeys cross the ocean, year by year.'],
+      ['There’s something new each day.', 'The front page changes with the date, so you have a reason to open it again.'],
+      ['Both families can read ours.', 'It has a Czech version too, so my mum can follow my wife’s side.'],
+    ],
     built: [
       ['The map', 'plays the family’s moves year by year.'],
       ['The Wrens', 'live in one file. A script checks their dates, so nobody marries before they’re born.'],
@@ -168,6 +203,11 @@ export const apps = [
     extras: { edge: ['sleeper.svg', 260, 420, 84], why: ['comma.svg', 130, 210, 32] },
     why: 'Babies change every week and the days blur. I wanted a calm page that said exactly how old our son is and gave us one idea for today.',
     what: 'An age to the minute, one thing to notice, one thing to play, one meal and a place to write down what happened.',
+    best: [
+      ['It’s exact.', 'Tap the age to count it in weeks, days, hours, even seconds.'],
+      ['It’s one page a day.', 'One thing to notice, one to play and one meal, all right for that age.'],
+      ['It’s private.', 'The name, the birthday and the notes stay on the phone.'],
+    ],
     built: [
       ['The same day', 'always shows the same ideas, and it avoids the last thirty so it doesn’t repeat itself.'],
       ['Age bands', 'decide what can appear, so nothing turns up too early.'],
@@ -187,10 +227,15 @@ export const apps = [
     art: ART['house-hub'],
     facts: [['Made for', 'Everything the house forgets'], ['Built with', 'React, TypeScript, and Firebase if you want it'], ['Works', 'As the first draft of all the others'], ['In the demo', 'A made-up house with a busy week']],
     extras: { edge: ['dona.svg', 104, 104, 100], why: ['note.svg', 130, 116, 64], learnt: ['two.webp', 230, 143, 88] },
-    why: 'Tasks, dates and shopping were spread over two phones and two memories. I wanted one place to throw them.',
-    what: 'You write a messy line and it suggests whether that’s a task, a date, a reminder or something to buy. A helper called Dona sums up the day.',
+    why: 'Tasks, dates and shopping were spread over two phones and two memories. I wanted to carry less of it in our heads, without giving us another work tool to look after.',
+    what: 'You write a messy line and it suggests whether that’s a task, a date, a reminder or something to buy. Dona sums up the day.',
+    best: [
+      ['You can be messy.', '“Nursery form before Friday” becomes a task with a date.'],
+      ['You see the day in one place:', 'what’s late, what’s due and who has it.'],
+      ['You stay in charge.', 'A helper called Dona suggests where things go, and you decide.'],
+    ],
     built: [
-      ['Dona', 'runs on written rules, not AI, and never does anything without being told to.'],
+      ['Dona', 'runs on written rules, not AI, so she costs nothing and sends nothing anywhere.'],
       ['Firebase', 'can share the lists between two people. The demo keeps them on your phone.'],
       ['Everything', 'can be undone, because the inbox is fast and thumbs are clumsy.'],
     ],

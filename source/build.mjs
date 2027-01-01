@@ -63,6 +63,7 @@ const home = `
 
 // ---------- one page per app ----------
 const seq = main;
+const nb = (t) => t.replace(/\b(lie-in|mock-ups|to-do)\b/g, '<span style="white-space:nowrap">$1</span>');
 const extra = (a, at) => { const e = a.extras?.[at]; return e ? `<img class="ex ex-${at}" style="--w:${e[3]}px" src="img/el-${e[0]}" width="${e[1]}" height="${e[2]}" alt="" decoding="async">` : ''; };
 const step = (n, h, body, a, at) => `<section class="step">${via('num', a)}<span class="n" aria-hidden="true">${n}</span><h2>${a.extras?.[at] ? `<span>${h}</span>${extra(a, at)}` : h}</h2>${body}</section>`;
 const appPage = (a) => {
@@ -85,13 +86,14 @@ ${a.facts.some(([k]) => k === 'In the demo') ? '      <p class="safe">Try anythi
     ${via('g-in', a)}
     <dl class="facts">${a.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
     <div class="steps">
-      ${step(1, 'Why I made it', `<p>${a.why}</p>`, a, 'why')}
-      ${step(2, 'What it does', `<p>${a.what}</p>
+      ${step(1, 'Why I made it', `<p>${nb(a.why)}</p>`, a, 'why')}
+      ${step(2, 'The best bits', `<ul class="built">${a.best.map(([h, t]) => `<li><strong>${h}</strong> ${nb(t)}</li>`).join('')}</ul>`, a, 'best')}
+      ${step(3, 'What it does', `<p>${a.what}</p>
         <div class="gal" role="group" aria-label="Screens from ${a.name}"><div class="strip" tabindex="0" role="region" aria-label="Screens, scroll sideways">${a.shots.map(([alt, cap], i) => `<figure><button type="button" data-zoom="${i}" aria-label="Enlarge: ${alt}">${shot(a, i + 1, '(min-width:700px) 230px, 60vw', { alt: '' })}</button><figcaption>${cap}</figcaption></figure>`).join('')}</div>
         <div class="gbtn"><button type="button" data-dir="-1" aria-label="Previous screen">${ic('left')}</button><button type="button" data-dir="1" aria-label="Next screen">${ic('right')}</button></div></div>`, a, 'what')}
-      ${step(3, 'How it’s built', `<ul class="built">${a.built.map(([b, t]) => `<li><strong>${b}</strong> ${t}</li>`).join('')}</ul>`, a)}
-      ${step(4, 'The hard bit', `<p>${a.hard}</p>`, a, 'hard')}
-      ${step(5, 'What I learnt', `<p>${a.learnt}</p>`, a, 'learnt')}
+      ${step(4, 'How it’s built', `<ul class="built">${a.built.map(([b, t]) => `<li><strong>${b}</strong> ${t}</li>`).join('')}</ul>`, a)}
+      ${step(5, 'The hard bit', `<p>${a.hard}</p>`, a, 'hard')}
+      ${step(6, 'What I learnt', `<p>${a.learnt}</p>`, a, 'learnt')}
       ${via('g-out', a)}
     </div>
   </div>
